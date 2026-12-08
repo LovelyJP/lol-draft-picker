@@ -252,6 +252,18 @@ body{background:radial-gradient(1200px 700px at 50% -10%,#0A323C 0%,#010A13 55%)
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-thumb{background:#463714}
 ::-webkit-scrollbar-track{background:#010A13}
+
+/* v4.1 rec card overflow fix */
+.rec{clip-path:none}
+.rec-top{gap:8px}
+.rec-top>div{min-width:0;flex:1}
+.rec-score{flex:0 0 auto;margin-left:4px}
+.rec-score span{white-space:nowrap;font-size:11px}
+.bottom{max-height:222px}
+.bottom .advice{max-height:184px}
+.wrap{padding-bottom:6px}
+.arena{min-height:0}
+.teampanel,.poolpanel{min-height:0}
 </style>
 </head>
 <body>
