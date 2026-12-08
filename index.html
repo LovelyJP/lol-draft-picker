@@ -264,6 +264,14 @@ body{background:radial-gradient(1200px 700px at 50% -10%,#0A323C 0%,#010A13 55%)
 .wrap{padding-bottom:6px}
 .arena{min-height:0}
 .teampanel,.poolpanel{min-height:0}
+
+/* v4.2 rec card restructure */
+.bottom{flex:0 0 212px;height:212px;max-height:none}
+.arena{flex:1 1 0}
+.recwrap{overflow:hidden}
+.bottom>div:first-child{overflow:hidden}
+.rec-score b{color:var(--gold);font-size:19px}
+.rec-stats{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -853,7 +861,7 @@ function renderAnalysis(used){
      var muHtml=r.foe?((r.mu||r.muLo)?('対面 '+esc(r.foe.name)+'： '+(r.mu?('OP.GG 勝率 <b>'+pct(r.mu.wr)+'</b>（'+fmtNum(r.mu.play)+'試合）'):'')+(r.mu&&r.muLo?' ／ ':'')+(r.muLo?('Lolalytics 勝率 <b>'+pct(r.muLo.wr)+'</b>（'+fmtNum(r.muLo.play)+'試合）'):'')+verdict+(((r.mu&&r.mu.play<1000)||(r.muLo&&r.muLo.play<1000))?' <span class="smallnote">※サンプル少なめ</span>':'')):'対面 '+esc(r.foe.name)+'：主要対面データなし'):'対面：未定（相手の'+state.myRole+'が決まると対面勝率が出ます）';
      var tierHtml=r.tier!=null?('ティア '+r.tier+(r.rank!=null?(' / '+state.myRole+'内 '+r.rank+'位') :'')):'ティア —';
      var wrHtml='勝率 '+(r.wrOp!=null?('OP.GG <b>'+pct(r.wrOp)+'</b>（'+fmtNum(r.play)+'試合）'):'')+(r.wrOp!=null&&r.wrLo!=null?' ／ ':'')+(r.wrLo!=null?('Lolalytics <b>'+pct(r.wrLo)+'</b>（'+fmtNum(r.playLo)+'試合）'):'');
-     return '<button class="rec" data-rid="'+r.champ.id+'"><div class="rec-top"><span style="font-weight:700;color:var(--gold2)">'+(i+1)+'</span>'+champImg(r.champ.id,r.champ.name,'')+'<div><b>'+esc(r.champ.name)+'</b><div class="rec-stats">'+wrHtml+' ・ '+tierHtml+'</div></div><div class="rec-score"><b>'+r.score+'</b><span>おすすめスコア</span></div></div><div class="rec-stats">'+muHtml+'</div><div class="tags">'+r.reasons.map(function(x){return '<span class="tag '+(x.cls||'')+'">'+esc(x.t)+'</span>'}).join('')+'</div></button>'}).join('')||'<p style="color:var(--muted);font-size:13px">候補がありません。ロールフィルターと自分のロールを確認してください。</p>';
+     return '<button class="rec" data-rid="'+r.champ.id+'"><div class="rec-top"><span style="font-weight:700;color:var(--gold2)">'+(i+1)+'</span>'+champImg(r.champ.id,r.champ.name,'')+'<div><b>'+esc(r.champ.name)+'</b></div><div class="rec-score" title="おすすめスコア"><b>'+r.score+'</b></div></div><div class="rec-stats">'+wrHtml+' ・ '+tierHtml+'</div><div class="rec-stats">'+muHtml+'</div><div class="tags">'+r.reasons.map(function(x){return '<span class="tag '+(x.cls||'')+'">'+esc(x.t)+'</span>'}).join('')+'</div></button>'}).join('')||'<p style="color:var(--muted);font-size:13px">候補がありません。ロールフィルターと自分のロールを確認してください。</p>';
    document.querySelectorAll('.rec').forEach(function(b){b.addEventListener('click',function(){showDetail(b.dataset.rid)})});
  }
  // comp diag (qualitative)
