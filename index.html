@@ -160,105 +160,96 @@ footer{color:var(--muted);font-size:13px;line-height:1.8;text-align:left;padding
 @media(max-width:720px){.layout{grid-template-columns:1fr}.howto{grid-template-columns:1fr 1fr}.champgrid{max-height:460px}.brand h1{font-size:16px}}
 @media(max-width:480px){.howto{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* ===== v3 one-screen layout ===== */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar-in{max-width:none;padding:7px 12px;gap:6px 14px}
+.brand-badge{width:30px;height:30px}
+.brand h1{font-size:15px}
+.controls{gap:6px 12px}
+.wrap{max-width:none;width:100%;flex:1;display:flex;flex-direction:column;padding:8px 12px 10px;min-height:0}
+.arena{display:grid;grid-template-columns:252px 1fr 252px;gap:14px;flex:1;min-height:0}
+.teampanel{min-height:0;overflow:auto}
+.teampanel h2,.poolpanel h2{font-size:13px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.poolpanel{display:flex;flex-direction:column;min-height:0}
+.champgrid{max-height:none;flex:1;min-height:0;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));align-content:start}
+.champ img{width:46px;height:46px}
+.champ .cn{min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot{min-height:50px;padding:6px 4px}
+.slot img,.slot .empty{width:38px;height:38px;flex-basis:38px}
+.ban{width:42px;height:42px}
+.bottom{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:14px;margin-top:10px;max-height:300px}
+.bottom .advice{margin:0;border:0;padding:0;overflow:auto;max-height:300px}
+.recwrap{min-width:0}
+.recwrap h3{font-size:13px;margin:0 0 6px}
+#recList{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rec{border-top:1px solid var(--line);border-bottom:0;padding:8px 4px;overflow:auto;max-height:262px}
+.rec-top img{width:40px;height:40px}
+.rec-score b{font-size:17px}
+.detail{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);background:var(--bg);border-left:1px solid var(--line);z-index:40;padding:16px;overflow:auto}
+.predrow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.predrow .pr{color:var(--muted)}
+.predrow b{color:var(--text)}
+.predchip{display:inline-flex;align-items:center;gap:5px}
+.predchip img{width:24px;height:24px;border-radius:4px;object-fit:cover}
+.predchip .icon-fallback{width:24px;height:24px;font-size:13px}
+.compactline{font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:1100px){body{height:auto;overflow:auto}.arena{grid-template-columns:1fr 1fr}.poolpanel{grid-column:1/-1;order:3}.champgrid{max-height:480px}.bottom{grid-template-columns:1fr;max-height:none}#recList{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <div class="brand"><div class="brand-badge">LoL</div><div><h1>LoL ドラフトピック支援 公開版</h1><p>友達とリンクを共有して、各自の画面で使える版です（盤面は共有されません）</p></div></div>
+  <div class="brand"><div class="brand-badge">LoL</div><div><h1>ドラフトピック支援</h1></div></div>
   <div class="controls">
-    <div class="meta">
-      <span>Data Dragon <b id="patchVer">16.23.1</b></span>
-      <span id="champCount">— 体</span>
-      <span id="statsPill">OP.GG統計：取得中…</span><span id="lolaPill">Lolalytics：取得中…</span>
-    </div>
-    <button class="btn" id="btnUndo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>1手戻す</button>
-    <button class="btn" id="btnReset"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>リセット</button>
-    <button class="btn" id="btnReloadStats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>統計を再取得</button>
+    <div class="seg" id="modeSeg"><button data-mode="draft" class="on-gold">ドラフト</button><button data-mode="blind">ブラインド</button></div>
+    <span id="blindCtl" style="display:none;align-items:center;gap:6px"><span class="seg" id="blindPhaseSeg"><button data-phase="ban" class="on-gold">BAN入力</button><button data-phase="pick">PICK入力</button></span></span>
+    <div class="seg" id="sideSeg"><button data-side="blue" class="on-blue">自分ブルー</button><button data-side="red">自分レッド</button></div>
+    <div class="seg" id="roleSeg"><button data-role="TOP">TOP</button><button data-role="JG">JG</button><button data-role="MID" class="on-gold">MID</button><button data-role="ADC">ADC</button><button data-role="SUP">SUP</button></div>
+    <div class="meta"><span>Patch <b id="patchVer">16.23.1</b></span><span id="champCount">— 体</span><span id="statsPill">OP.GG：取得中…</span><span id="lolaPill">Lolalytics：取得中…</span></div>
+    <button class="btn" id="btnUndo">1手戻す</button>
+    <button class="btn" id="btnReset">リセット</button>
+    <button class="btn" id="btnReloadStats" title="OP.GG / Lolalytics 統計を再取得（5分ごとに自動更新）">統計再取得</button>
   </div>
 </div></header>
-
 <div class="wrap">
-  <!-- HOW TO -->
-  <section class="howto" aria-label="使い方">
-    <div class="step"><div class="step-num">1</div><div><b>自分のサイドとロールを選ぶ</b><span>下のボタンで「自分はブルー／レッド」と担当ロールを選択。</span></div></div>
-    <div class="step"><div class="step-num">2</div><div><b>モードを選んで入力</b><span>ドラフトは公式順に自動で進みます。ブラインドは全員一斉BAN（重複あり）→自由順ピックで、枠をクリックしてからチャンピオンを選んでください。</span></div></div>
-    <div class="step"><div class="step-num">3</div><div><b>右のおすすめを見る</b><span>自分の番になると、おすすめ Top 5 の上に案内が出ます。勝率は OP.GG と Lolalytics の実測データです。</span></div></div>
-    <div class="step"><div class="step-num">4</div><div><b>おすすめをクリックで詳細</b><span>対面勝率（両サイト）・ルーン・ビルド・スキル順が右下に表示されます。相手の次ピック予想も右側に出ます。</span></div></div>
-  </section>
-
-  <!-- DATA SOURCE -->
-  <section class="source" aria-label="データの出どころ">
-    <h2>データの出どころ</h2>
-    <p><b>チャンピオン名・パッチ情報：</b> Riot Games 公式の Data Dragon 由来です。チャンピオン名などのデータはパッチ 16.23.1 時点のものを同梱し、接続できた場合のみ背景で最新パッチへの更新を試みます。<b>チャンピオン／アイテム／ルーン／サモナースペルのアイコンはすべて Data Dragon CDN（ddragon.leagueoflegends.com）の絶対URLで表示</b>します。バージョンは OP.GG のパッチ情報が使える場合はそれに合わせ、使えない場合は同梱パッチ 16.23.1 にフォールバックします。そのため単体HTMLファイルとして開いても、GitHub Pages などに置いても、アイコン用フォルダなしで表示できます。アイコンが読み込めない場合は、名前の頭文字を代替表示します。</p>
-    <p class="statsline" id="statsLine">統計： OP.GG を取得中です…</p>
-    <p class="statsline" id="lolaLine">統計： Lolalytics を取得中です…</p>
-    <p><b>勝率・ピック率・バン率・ティア・KDA・対面勝率・ビルド・ルーン：</b> OP.GG のチャンピオン統計API（Global サーバー / Emerald+ / ランク戦）と、Lolalytics の統計（全リージョン / Emerald+ / ランク戦）から取得した実測データです。両サイトの数値は分けて表示し、どちらか一方しか取れなかった場合は取れた方だけを使います。AIによる推定値やキュレーション値は統計として表示しません。「おすすめスコア」だけは、両サイトの勝率・対面勝率と構成バランスからこのページが算出する指標です。相手の次ピック予想は Lolalytics のシナジー実測（一緒にピックされる割合・勝率）に基づきます。CC量やAD/AP比率などの構成分析は定性的な目安です。</p>
-    <p><b>取得は自動です（1回切りではありません）：</b> ページを開くたびに OP.GG と Lolalytics へ取りに行き、開いている間も5分ごとに自動更新します。OP.GG に直接つながらない場合は中継サーバー（r.jina.ai / allorigins / codetabs）経由でも取得を試みます。中継は応答をそのまま転送するだけで、数値を加工しません。取得に失敗した場合は自動で再試行を続けます。</p>
-    <p><b>取得できない場合：</b> 推定値で補うことはせず、統計数値は表示しません。どの経路で何が起きたかは上の「統計：」行とおすすめ欄に表示します。ドラフト盤面は同梱チャンピオンデータでそのまま操作できます。</p>
-  </section>
-
-  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px">
-    <span style="font-weight:700;font-size:13px">モード：</span>
-    <div class="seg" id="modeSeg"><button data-mode="draft" class="on-gold">ドラフト（公式順）</button><button data-mode="blind">ブラインド（一斉BAN）</button></div>
-    <span id="blindCtl" style="display:none;align-items:center;gap:8px">
-      <span style="font-weight:700;font-size:13px">入力するもの：</span>
-      <span class="seg" id="blindPhaseSeg"><button data-phase="ban" class="on-gold">BAN</button><button data-phase="pick">PICK</button></span>
-    </span>
-    <span style="font-weight:700;font-size:13px;margin-left:8px">自分のサイド：</span>
-    <div class="seg" id="sideSeg"><button data-side="blue" class="on-blue">ブルーサイド</button><button data-side="red">レッドサイド</button></div>
-    <span style="font-weight:700;font-size:13px;margin-left:8px">自分のロール：</span>
-    <div class="seg" id="roleSeg"><button data-role="TOP">TOP</button><button data-role="JG">JG</button><button data-role="MID" class="on-gold">MID</button><button data-role="ADC">ADC</button><button data-role="SUP">SUP</button></div>
-  </div>
-
-  <div class="layout">
-    <!-- LEFT: DRAFT BOARD -->
-    <section class="card">
-      <h2>Draft Board — ドラフト盤面</h2>
-      <div class="turnbox blue" id="turnBox">読み込み中…</div>
-      <div class="barlabel"><span id="phaseLabel">—</span><span id="stepLabel">0 / 20</span></div>
-      <div class="progress"><i id="progBar" style="width:0%"></i></div>
-      <div class="teamhead blue"><span>BLUE TEAM</span><span style="font-weight:400;color:var(--muted);font-size:13px">BAN</span></div>
-      <div class="bans" id="blueBans"></div>
-      <div class="slots" id="bluePicks" style="margin-top:8px"></div>
-      <div class="teamhead red"><span>RED TEAM</span><span style="font-weight:400;color:var(--muted);font-size:13px">BAN</span></div>
-      <div class="bans" id="redBans"></div>
-      <div class="slots" id="redPicks" style="margin-top:8px"></div>
-      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0">ピック枠の右のプルダウンで、その枠のロールを変更できます。間違えたら上部の「1手戻す」を押してください。</p>
+  <div class="arena">
+    <section class="teampanel">
+      <h2 id="allyTitle">味方チーム</h2>
+      <div class="bans" id="allyBans"></div>
+      <div class="slots" id="allyPicks" style="margin-top:6px"></div>
+      <div class="barlabel" style="margin-top:10px"><span>味方ダメージ</span><span id="allyDmgLabel"></span></div>
+      <div class="meter" id="allyMeter"></div>
     </section>
-
-    <!-- CENTER: CHAMPION POOL -->
-    <section class="card">
-      <h2>Champion Pool — チャンピオン一覧（正方形アイコン）</h2>
-      <div class="hint"><b>いまの操作：</b> <span id="actionHint">チャンピオンを読み込んでいます…</span><br>アイコンをクリックすると、そのまま現在の BAN / PICK 枠に入ります。</div>
-      <div class="searchrow"><input type="text" id="search" placeholder="検索：日本語名 / 英語名 / 略称（例：アーリ、Ahri、mf、ヤスオ）"><button class="btn" id="clearSearch">クリア</button></div>
+    <section class="poolpanel">
+      <div class="turnbox blue" id="turnBox">読み込み中…</div>
+      <div class="barlabel"><span id="phaseLabel">—</span><span id="actionHint" style="text-align:right"></span><span id="stepLabel">0 / 20</span></div>
+      <div class="progress"><i id="progBar" style="width:0%"></i></div>
+      <div class="searchrow"><input type="text" id="search" placeholder="検索：日本語名 / 英語名 / 略称"><button class="btn" id="clearSearch">クリア</button></div>
       <div class="rolefilters" id="roleFilters">
         <button data-f="ALL" class="active">すべて</button><button data-f="TOP">TOP</button><button data-f="JG">JG</button><button data-f="MID">MID</button><button data-f="ADC">ADC</button><button data-f="SUP">SUP</button>
       </div>
       <div class="champgrid" id="champGrid"><p style="color:var(--muted);font-size:13px">チャンピオンを読み込んでいます…</p></div>
-      <p style="font-size:13px;color:var(--muted)">アイコンは Riot 公式 Data Dragon CDN の正方形アイコンを絶対URLで表示します（単体HTML／GitHub Pages でも表示できます）。読み込めない場合は頭文字を表示します。BAN済みは赤バッジ、選択済みはチーム色バッジで表示され、再選択できません。ロールフィルターは OP.GG のポジション統計に基づきます（取得前は Data Dragon のタグで代用）。</p>
     </section>
-
-    <!-- RIGHT: ANALYSIS -->
-    <section class="card">
-      <h2>Analysis — 推奨と構成診断</h2>
-      <div id="myTurnAlert"></div>
-      <div class="advice" id="adviceBox" style="display:none"></div>
-      <h3 style="margin-top:4px">おすすめピック Top 5 <span style="color:var(--muted);font-weight:400;font-size:13px" id="recFor"></span></h3>
-      <p class="note" style="margin:0 0 6px" id="recNote">勝率などの数値は OP.GG と Lolalytics の実測データです（両方表示）。おすすめスコアは両サイトの勝率・対面勝率と構成バランスから算出するこのページ独自の指標です。</p>
-      <div id="recList"><p style="color:var(--muted);font-size:13px">統計を取得しています…</p></div>
-
-      <h3>チーム構成診断</h3>
-      <div id="compDiag"></div>
-      <div class="barlabel"><span>味方 ダメージ割合</span><span id="allyDmgLabel"></span></div>
-      <div class="meter" id="allyMeter"></div>
-      <div class="barlabel"><span>敵 ダメージ割合</span><span id="enemyDmgLabel"></span></div>
+    <section class="teampanel">
+      <h2 id="enemyTitle">相手チーム</h2>
+      <div class="bans" id="enemyBans"></div>
+      <div class="slots" id="enemyPicks" style="margin-top:6px"></div>
+      <div class="barlabel" style="margin-top:10px"><span>敵ダメージ</span><span id="enemyDmgLabel"></span></div>
       <div class="meter" id="enemyMeter"></div>
-      <p style="font-size:13px;color:var(--muted);margin:2px 0 0"><span style="color:#f87171">■</span> 物理 AD　<span style="color:#a78bfa">■</span> 魔法 AP　<span style="color:#fbbf24">■</span> 確定ダメージ（割合はチャンピオン特性からの定性的な目安です）</p>
-
-      <div class="detail card" id="detailPanel" style="margin-top:14px"></div>
     </section>
   </div>
-  <footer id="footerNote">チャンピオン名・パッチ情報は Data Dragon（Riot Games 公式）のパッチ 16.23.1 時点のデータを同梱しています。チャンピオン／アイテム／ルーン／サモナースペルのアイコンは Data Dragon CDN の絶対URLで表示します。勝率・ピック率・バン率・ティア・対面勝率・ビルド・ルーンなどの統計は OP.GG（Global / Emerald+）と Lolalytics（全リージョン / Emerald+）から取得した実測データのみを表示し、取得できない場合は数値を表示しません。<br>このページは Riot Games 公式製品ではありません。OP.GG / Lolalytics は各権利者の商標です。</footer>
+  <div class="bottom">
+    <div>
+      <div id="myTurnAlert"></div>
+      <div class="advice" id="adviceBox" style="display:none"></div>
+      <div id="compDiag" class="compactline"></div>
+    </div>
+    <div class="recwrap">
+      <h3>おすすめピック Top 5 <span style="color:var(--muted);font-weight:400" id="recFor"></span></h3>
+      <div id="recList"><p style="color:var(--muted);font-size:13px">統計を取得しています…</p></div>
+    </div>
+  </div>
+  <div class="detail" id="detailPanel"></div>
 </div>
 
 <script src="data:application/javascript;base64,dmFyIEJBS0VEX1ZFUj0iMTYuMjMuMSI7CnZhciBCQUtFRF9DSEFNUFM9W3siaWQiOiJJdmVybiIsIm5hbWUiOiLjgqLjgqTjg5Djg7zjg7MiLCJlbiI6Ikl2ZXJuIiwidGFncyI6WyJTdXBwb3J0IiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MywiZGVmZW5zZSI6NSwibWFnaWMiOjcsImRpZmZpY3VsdHkiOjd9LCJrZXkiOjQyN30seyJpZCI6IkFrYWxpIiwibmFtZSI6IuOCouOCq+ODqiIsImVuIjoiQWthbGkiLCJ0YWdzIjpbIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo1LCJkZWZlbnNlIjozLCJtYWdpYyI6OCwiZGlmZmljdWx0eSI6N30sImtleSI6ODR9LHsiaWQiOiJBa3NoYW4iLCJuYW1lIjoi44Ki44Kv44K344Oj44OzIiwiZW4iOiJBa3NoYW4iLCJ0YWdzIjpbIk1hcmtzbWFuIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjAsImRlZmVuc2UiOjAsIm1hZ2ljIjowLCJkaWZmaWN1bHR5IjowfSwia2V5IjoxNjZ9LHsiaWQiOiJBemlyIiwibmFtZSI6IuOCouOCuOODvOODqyIsImVuIjoiQXppciIsInRhZ3MiOlsiTWFnZSIsIk1hcmtzbWFuIl0sImluZm8iOnsiYXR0YWNrIjo2LCJkZWZlbnNlIjozLCJtYWdpYyI6OCwiZGlmZmljdWx0eSI6OX0sImtleSI6MjY4fSx7ImlkIjoiQXNoZSIsIm5hbWUiOiLjgqLjg4Pjgrfjg6UiLCJlbiI6IkFzaGUiLCJ0YWdzIjpbIk1hcmtzbWFuIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6MywibWFnaWMiOjIsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjIyfSx7ImlkIjoiQW5pdmlhIiwibmFtZSI6IuOCouODi+ODk+OCoiIsImVuIjoiQW5pdmlhIiwidGFncyI6WyJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjoxLCJkZWZlbnNlIjo0LCJtYWdpYyI6MTAsImRpZmZpY3VsdHkiOjEwfSwia2V5IjozNH0seyJpZCI6IkFubmllIiwibmFtZSI6IuOCouODi+ODvCIsImVuIjoiQW5uaWUiLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjozLCJtYWdpYyI6MTAsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjF9LHsiaWQiOiJBcGhlbGlvcyIsIm5hbWUiOiLjgqLjg5Xjgqfjg6rjgqrjgrkiLCJlbiI6IkFwaGVsaW9zIiwidGFncyI6WyJNYXJrc21hbiJdLCJpbmZvIjp7ImF0dGFjayI6NiwiZGVmZW5zZSI6MiwibWFnaWMiOjEsImRpZmZpY3VsdHkiOjEwfSwia2V5Ijo1MjN9LHsiaWQiOiJBbXVtdSIsIm5hbWUiOiLjgqLjg6Djg6AiLCJlbiI6IkFtdW11IiwidGFncyI6WyJUYW5rIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6MiwiZGVmZW5zZSI6NiwibWFnaWMiOjgsImRpZmZpY3VsdHkiOjN9LCJrZXkiOjMyfSx7ImlkIjoiQWxpc3RhciIsIm5hbWUiOiLjgqLjg6rjgrnjgr/jg7wiLCJlbiI6IkFsaXN0YXIiLCJ0YWdzIjpbIlRhbmsiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjo2LCJkZWZlbnNlIjo5LCJtYWdpYyI6NSwiZGlmZmljdWx0eSI6N30sImtleSI6MTJ9LHsiaWQiOiJBbWJlc3NhIiwibmFtZSI6IuOCouODs+ODmeODg+OCtSIsImVuIjoiQW1iZXNzYSIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjoyLCJtYWdpYyI6MCwiZGlmZmljdWx0eSI6MTB9LCJrZXkiOjc5OX0seyJpZCI6IlVyZ290IiwibmFtZSI6IuOCouODvOOCtOODg+ODiCIsImVuIjoiVXJnb3QiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo1LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6OH0sImtleSI6Nn0seyJpZCI6IkFocmkiLCJuYW1lIjoi44Ki44O844OqIiwiZW4iOiJBaHJpIiwidGFncyI6WyJNYWdlIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjMsImRlZmVuc2UiOjQsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo1fSwia2V5IjoxMDN9LHsiaWQiOiJFdmVseW5uIiwibmFtZSI6IuOCpOODluODquODsyIsImVuIjoiRXZlbHlubiIsInRhZ3MiOlsiQXNzYXNzaW4iLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjo0LCJkZWZlbnNlIjoyLCJtYWdpYyI6NywiZGlmZmljdWx0eSI6MTB9LCJrZXkiOjI4fSx7ImlkIjoiSWxsYW9pIiwibmFtZSI6IuOCpOODqeOCquOCpCIsImVuIjoiSWxsYW9pIiwidGFncyI6WyJGaWdodGVyIiwiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6NiwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjQyMH0seyJpZCI6IklyZWxpYSIsIm5hbWUiOiLjgqTjg6zjg6rjgqIiLCJlbiI6IklyZWxpYSIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo3LCJkZWZlbnNlIjo0LCJtYWdpYyI6NSwiZGlmZmljdWx0eSI6NX0sImtleSI6Mzl9LHsiaWQiOiJVZHlyIiwibmFtZSI6IuOCpuODh+OCo+OCoiIsImVuIjoiVWR5ciIsInRhZ3MiOlsiRmlnaHRlciIsIlRhbmsiXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjcsIm1hZ2ljIjo0LCJkaWZmaWN1bHR5Ijo3fSwia2V5Ijo3N30seyJpZCI6Ik1vbmtleUtpbmciLCJuYW1lIjoi44Km44O844Kz44OzIiwiZW4iOiJXdWtvbmciLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo1LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6M30sImtleSI6NjJ9LHsiaWQiOiJBYXRyb3giLCJuYW1lIjoi44Ko44Kk44OI44Ot44OD44Kv44K5IiwiZW4iOiJBYXRyb3giLCJ0YWdzIjpbIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjQsIm1hZ2ljIjozLCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoyNjZ9LHsiaWQiOiJFa2tvIiwibmFtZSI6IuOCqOOCs+ODvCIsImVuIjoiRWtrbyIsInRhZ3MiOlsiQXNzYXNzaW4iLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjo1LCJkZWZlbnNlIjozLCJtYWdpYyI6NywiZGlmZmljdWx0eSI6OH0sImtleSI6MjQ1fSx7ImlkIjoiRXpyZWFsIiwibmFtZSI6IuOCqOOCuuODquOCouODqyIsImVuIjoiRXpyZWFsIiwidGFncyI6WyJNYXJrc21hbiIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjcsImRlZmVuc2UiOjIsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5Ijo3fSwia2V5Ijo4MX0seyJpZCI6IkVsaXNlIiwibmFtZSI6IuOCqOODquOCuSIsImVuIjoiRWxpc2UiLCJ0YWdzIjpbIkFzc2Fzc2luIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NiwiZGVmZW5zZSI6NSwibWFnaWMiOjcsImRpZmZpY3VsdHkiOjl9LCJrZXkiOjYwfSx7ImlkIjoiT2xhZiIsIm5hbWUiOiLjgqrjg6njg5UiLCJlbiI6Ik9sYWYiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjo1LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6M30sImtleSI6Mn0seyJpZCI6Ik9yaWFubmEiLCJuYW1lIjoi44Kq44Oq44Ki44OKIiwiZW4iOiJPcmlhbm5hIiwidGFncyI6WyJNYWdlIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6NCwiZGVmZW5zZSI6MywibWFnaWMiOjksImRpZmZpY3VsdHkiOjd9LCJrZXkiOjYxfSx7ImlkIjoiQXVyZWxpb25Tb2wiLCJuYW1lIjoi44Kq44Os44Oq44Kq44Oz44O744K944OrIiwiZW4iOiJBdXJlbGlvbiBTb2wiLCJ0YWdzIjpbIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjMsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo3fSwia2V5IjoxMzZ9LHsiaWQiOiJBdXJvcmEiLCJuYW1lIjoi44Kq44O844Ot44OpIiwiZW4iOiJBdXJvcmEiLCJ0YWdzIjpbIk1hZ2UiLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6MywiZGVmZW5zZSI6NCwibWFnaWMiOjgsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjg5M30seyJpZCI6Ik9ybm4iLCJuYW1lIjoi44Kq44O844OzIiwiZW4iOiJPcm5uIiwidGFncyI6WyJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo1LCJkZWZlbnNlIjo5LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6NX0sImtleSI6NTE2fSx7ImlkIjoiS2Fpc2EiLCJuYW1lIjoi44Kr44Kk77yd44K1IiwiZW4iOiJLYWknU2EiLCJ0YWdzIjpbIk1hcmtzbWFuIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6NSwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjE0NX0seyJpZCI6Ikthc3NhZGluIiwibmFtZSI6IuOCq+OCteODh+OCo+ODsyIsImVuIjoiS2Fzc2FkaW4iLCJ0YWdzIjpbIkFzc2Fzc2luIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MywiZGVmZW5zZSI6NSwibWFnaWMiOjgsImRpZmZpY3VsdHkiOjh9LCJrZXkiOjM4fSx7ImlkIjoiQ2Fzc2lvcGVpYSIsIm5hbWUiOiLjgqvjgrfjgqrjg5rjgqIiLCJlbiI6IkNhc3Npb3BlaWEiLCJ0YWdzIjpbIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjMsIm1hZ2ljIjo5LCJkaWZmaWN1bHR5IjoxMH0sImtleSI6Njl9LHsiaWQiOiJLYXRhcmluYSIsIm5hbWUiOiLjgqvjgr/jg6rjg4oiLCJlbiI6IkthdGFyaW5hIiwidGFncyI6WyJBc3Nhc3NpbiIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjMsIm1hZ2ljIjo5LCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo1NX0seyJpZCI6IkNhbWlsbGUiLCJuYW1lIjoi44Kr44Of44O844OrIiwiZW4iOiJDYW1pbGxlIiwidGFncyI6WyJGaWdodGVyIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjYsIm1hZ2ljIjozLCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoxNjR9LHsiaWQiOiJLYWxpc3RhIiwibmFtZSI6IuOCq+ODquOCueOCvyIsImVuIjoiS2FsaXN0YSIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjIsIm1hZ2ljIjo0LCJkaWZmaWN1bHR5Ijo3fSwia2V5Ijo0Mjl9LHsiaWQiOiJLYXJtYSIsIm5hbWUiOiLjgqvjg6vjg54iLCJlbiI6Ikthcm1hIiwidGFncyI6WyJNYWdlIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6MSwiZGVmZW5zZSI6NywibWFnaWMiOjgsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjQzfSx7ImlkIjoiS1NhbnRlIiwibmFtZSI6IuOCq+ODu+OCteODs+ODhiIsImVuIjoiSydTYW50ZSIsInRhZ3MiOlsiVGFuayIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjgsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo5fSwia2V5Ijo4OTd9LHsiaWQiOiJLYXJ0aHVzIiwibmFtZSI6IuOCq+ODvOOCteOCuSIsImVuIjoiS2FydGh1cyIsInRhZ3MiOlsiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MiwiZGVmZW5zZSI6MiwibWFnaWMiOjEwLCJkaWZmaWN1bHR5Ijo3fSwia2V5IjozMH0seyJpZCI6IktoYXppeCIsIm5hbWUiOiLjgqvvvJ3jgrjjg4Pjgq/jgrkiLCJlbiI6IktoYSdaaXgiLCJ0YWdzIjpbIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjo0LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6Nn0sImtleSI6MTIxfSx7ImlkIjoiR2FsaW8iLCJuYW1lIjoi44Ks44Oq44KqIiwiZW4iOiJHYWxpbyIsInRhZ3MiOlsiVGFuayIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjEsImRlZmVuc2UiOjEwLCJtYWdpYyI6NiwiZGlmZmljdWx0eSI6NX0sImtleSI6M30seyJpZCI6IkdhcmVuIiwibmFtZSI6IuOCrOODrOODsyIsImVuIjoiR2FyZW4iLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo3LCJkZWZlbnNlIjo3LCJtYWdpYyI6MSwiZGlmZmljdWx0eSI6NX0sImtleSI6ODZ9LHsiaWQiOiJHYW5ncGxhbmsiLCJuYW1lIjoi44Ks44Oz44Kw44OX44Op44Oz44KvIiwiZW4iOiJHYW5ncGxhbmsiLCJ0YWdzIjpbIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjcsImRlZmVuc2UiOjYsIm1hZ2ljIjo0LCJkaWZmaWN1bHR5Ijo5fSwia2V5Ijo0MX0seyJpZCI6IlFpeWFuYSIsIm5hbWUiOiLjgq3jg6Tjg4oiLCJlbiI6IlFpeWFuYSIsInRhZ3MiOlsiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjAsImRlZmVuc2UiOjIsIm1hZ2ljIjo0LCJkaWZmaWN1bHR5Ijo4fSwia2V5IjoyNDZ9LHsiaWQiOiJLaW5kcmVkIiwibmFtZSI6IuOCreODs+ODieODrOODg+ODiSIsImVuIjoiS2luZHJlZCIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjIsIm1hZ2ljIjoyLCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoyMDN9LHsiaWQiOiJRdWlubiIsIm5hbWUiOiLjgq/jgqTjg7MiLCJlbiI6IlF1aW5uIiwidGFncyI6WyJNYXJrc21hbiIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjo0LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6NX0sImtleSI6MTMzfSx7ImlkIjoiS2xlZCIsIm5hbWUiOiLjgq/jg6zjg4Pjg4kiLCJlbiI6IktsZWQiLCJ0YWdzIjpbIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjIsIm1hZ2ljIjoyLCJkaWZmaWN1bHR5Ijo3fSwia2V5IjoyNDB9LHsiaWQiOiJHd2VuIiwibmFtZSI6IuOCsOOCpuOCp+ODsyIsImVuIjoiR3dlbiIsInRhZ3MiOlsiRmlnaHRlciJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6NCwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjg4N30seyJpZCI6IkdyYWdhcyIsIm5hbWUiOiLjgrDjg6njgqzjgrkiLCJlbiI6IkdyYWdhcyIsInRhZ3MiOlsiRmlnaHRlciIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjcsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5Ijo1fSwia2V5Ijo3OX0seyJpZCI6IkdyYXZlcyIsIm5hbWUiOiLjgrDjg6zjgqTjg5bjgrkiLCJlbiI6IkdyYXZlcyIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjUsIm1hZ2ljIjozLCJkaWZmaWN1bHR5IjozfSwia2V5IjoxMDR9LHsiaWQiOiJDYWl0bHluIiwibmFtZSI6IuOCseOCpOODiOODquODsyIsImVuIjoiQ2FpdGx5biIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjIsIm1hZ2ljIjoyLCJkaWZmaWN1bHR5Ijo2fSwia2V5Ijo1MX0seyJpZCI6IktheWxlIiwibmFtZSI6IuOCseOCpOODqyIsImVuIjoiS2F5bGUiLCJ0YWdzIjpbIk1hcmtzbWFuIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NiwiZGVmZW5zZSI6NiwibWFnaWMiOjcsImRpZmZpY3VsdHkiOjd9LCJrZXkiOjEwfSx7ImlkIjoiS2F5biIsIm5hbWUiOiLjgrHjgqTjg7MiLCJlbiI6IktheW4iLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6MTAsImRlZmVuc2UiOjYsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5Ijo4fSwia2V5IjoxNDF9LHsiaWQiOiJLZW5uZW4iLCJuYW1lIjoi44Kx44ON44OzIiwiZW4iOiJLZW5uZW4iLCJ0YWdzIjpbIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjYsImRlZmVuc2UiOjQsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo0fSwia2V5Ijo4NX0seyJpZCI6IktvZ01hdyIsIm5hbWUiOiLjgrPjgrDvvJ3jg57jgqYiLCJlbiI6IktvZydNYXciLCJ0YWdzIjpbIk1hcmtzbWFuIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6MiwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjk2fSx7ImlkIjoiQ29ya2kiLCJuYW1lIjoi44Kz44O844KtIiwiZW4iOiJDb3JraSIsInRhZ3MiOlsiTWFya3NtYW4iLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjozLCJtYWdpYyI6NiwiZGlmZmljdWx0eSI6Nn0sImtleSI6NDJ9LHsiaWQiOiJTaW9uIiwibmFtZSI6IuOCteOCpOOCquODsyIsImVuIjoiU2lvbiIsInRhZ3MiOlsiVGFuayIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjUsImRlZmVuc2UiOjksIm1hZ2ljIjozLCJkaWZmaWN1bHR5Ijo1fSwia2V5IjoxNH0seyJpZCI6IlN5bGFzIiwibmFtZSI6IuOCteOCpOODqeOCuSIsImVuIjoiU3lsYXMiLCJ0YWdzIjpbIk1hZ2UiLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6MywiZGVmZW5zZSI6NCwibWFnaWMiOjgsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjUxN30seyJpZCI6IlNhbWlyYSIsIm5hbWUiOiLjgrXjg5/jg7zjg6kiLCJlbiI6IlNhbWlyYSIsInRhZ3MiOlsiTWFya3NtYW4iLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6NSwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjM2MH0seyJpZCI6Ilp5cmEiLCJuYW1lIjoi44K244Kk44OpIiwiZW4iOiJaeXJhIiwidGFncyI6WyJNYWdlIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6NCwiZGVmZW5zZSI6MywibWFnaWMiOjgsImRpZmZpY3VsdHkiOjd9LCJrZXkiOjE0M30seyJpZCI6IlphYyIsIm5hbWUiOiLjgrbjg4Pjgq8iLCJlbiI6IlphYyIsInRhZ3MiOlsiVGFuayIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjMsImRlZmVuc2UiOjcsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo4fSwia2V5IjoxNTR9LHsiaWQiOiJYYXlhaCIsIm5hbWUiOiLjgrbjg6QiLCJlbiI6IlhheWFoIiwidGFncyI6WyJNYXJrc21hbiJdLCJpbmZvIjp7ImF0dGFjayI6MTAsImRlZmVuc2UiOjYsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5Ijo1fSwia2V5Ijo0OTh9LHsiaWQiOiJaYWFoZW4iLCJuYW1lIjoi44K244O844OY44OzIiwiZW4iOiJaYWFoZW4iLCJ0YWdzIjpbIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjYsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5IjoyfSwia2V5Ijo5MDR9LHsiaWQiOiJTaGVuIiwibmFtZSI6IuOCt+OCp+ODsyIsImVuIjoiU2hlbiIsInRhZ3MiOlsiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6MywiZGVmZW5zZSI6OSwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjk4fSx7ImlkIjoiU2hhY28iLCJuYW1lIjoi44K344Oj44KzIiwiZW4iOiJTaGFjbyIsInRhZ3MiOlsiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjQsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5Ijo5fSwia2V5IjozNX0seyJpZCI6IlNpbmdlZCIsIm5hbWUiOiLjgrfjg7Pjgrjjg4kiLCJlbiI6IlNpbmdlZCIsInRhZ3MiOlsiVGFuayIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjgsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo1fSwia2V5IjoyN30seyJpZCI6IlN5bmRyYSIsIm5hbWUiOiLjgrfjg7Pjg4njg6kiLCJlbiI6IlN5bmRyYSIsInRhZ3MiOlsiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MiwiZGVmZW5zZSI6MywibWFnaWMiOjksImRpZmZpY3VsdHkiOjh9LCJrZXkiOjEzNH0seyJpZCI6IlhpblpoYW8iLCJuYW1lIjoi44K344Oz44O744K444Oj44KqIiwiZW4iOiJYaW4gWmhhbyIsInRhZ3MiOlsiRmlnaHRlciIsIlRhbmsiXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjYsIm1hZ2ljIjozLCJkaWZmaWN1bHR5IjoyfSwia2V5Ijo1fSx7ImlkIjoiU2h5dmFuYSIsIm5hbWUiOiLjgrfjg7TjgqHjg7zjg4oiLCJlbiI6IlNoeXZhbmEiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo2LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6NH0sImtleSI6MTAyfSx7ImlkIjoiU2l2aXIiLCJuYW1lIjoi44K344O044Kj44KiIiwiZW4iOiJTaXZpciIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjksImRlZmVuc2UiOjMsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoxNX0seyJpZCI6IkpheWNlIiwibmFtZSI6IuOCuOOCp+OCpOOCuSIsImVuIjoiSmF5Y2UiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJNYXJrc21hbiJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6NCwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjd9LCJrZXkiOjEyNn0seyJpZCI6IlppZ2dzIiwibmFtZSI6IuOCuOOCsOOCuSIsImVuIjoiWmlnZ3MiLCJ0YWdzIjpbIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjQsIm1hZ2ljIjo5LCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoxMTV9LHsiaWQiOiJKYXgiLCJuYW1lIjoi44K444Oj44OD44Kv44K5IiwiZW4iOiJKYXgiLCJ0YWdzIjpbIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjcsImRlZmVuc2UiOjUsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo1fSwia2V5IjoyNH0seyJpZCI6Ikphbm5hIiwibmFtZSI6IuOCuOODo+ODs+ODiiIsImVuIjoiSmFubmEiLCJ0YWdzIjpbIlN1cHBvcnQiLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjozLCJkZWZlbnNlIjo1LCJtYWdpYyI6NywiZGlmZmljdWx0eSI6N30sImtleSI6NDB9LHsiaWQiOiJKYXJ2YW5JViIsIm5hbWUiOiLjgrjjg6Pjg7zjg7TjgqHjg7PihaMiLCJlbiI6IkphcnZhbiBJViIsInRhZ3MiOlsiRmlnaHRlciIsIlRhbmsiXSwiaW5mbyI6eyJhdHRhY2siOjYsImRlZmVuc2UiOjgsIm1hZ2ljIjozLCJkaWZmaWN1bHR5Ijo1fSwia2V5Ijo1OX0seyJpZCI6IlppbGVhbiIsIm5hbWUiOiLjgrjjg6rjgqLjg7MiLCJlbiI6IlppbGVhbiIsInRhZ3MiOlsiU3VwcG9ydCIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjUsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo2fSwia2V5IjoyNn0seyJpZCI6IkpoaW4iLCJuYW1lIjoi44K444OzIiwiZW4iOiJKaGluIiwidGFncyI6WyJNYXJrc21hbiIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjEwLCJkZWZlbnNlIjoyLCJtYWdpYyI6NiwiZGlmZmljdWx0eSI6Nn0sImtleSI6MjAyfSx7ImlkIjoiSmlueCIsIm5hbWUiOiLjgrjjg7Pjgq/jgrkiLCJlbiI6IkppbngiLCJ0YWdzIjpbIk1hcmtzbWFuIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjoyLCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6Nn0sImtleSI6MjIyfSx7ImlkIjoiU3dhaW4iLCJuYW1lIjoi44K544Km44Kn44Kk44OzIiwiZW4iOiJTd2FpbiIsInRhZ3MiOlsiTWFnZSIsIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjYsIm1hZ2ljIjo5LCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo1MH0seyJpZCI6IlNrYXJuZXIiLCJuYW1lIjoi44K544Kr44O844OK44O8IiwiZW4iOiJTa2FybmVyIiwidGFncyI6WyJUYW5rIiwiRmlnaHRlciJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6OCwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjcyfSx7ImlkIjoiU21vbGRlciIsIm5hbWUiOiLjgrnjg6Ljg6vjg4Djg7wiLCJlbiI6IlNtb2xkZXIiLCJ0YWdzIjpbIk1hcmtzbWFuIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6MiwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjkwMX0seyJpZCI6IlRocmVzaCIsIm5hbWUiOiLjgrnjg6zjg4Pjgrfjg6UiLCJlbiI6IlRocmVzaCIsInRhZ3MiOlsiU3VwcG9ydCIsIlRhbmsiXSwiaW5mbyI6eyJhdHRhY2siOjUsImRlZmVuc2UiOjYsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5Ijo3fSwia2V5Ijo0MTJ9LHsiaWQiOiJTZWp1YW5pIiwibmFtZSI6IuOCu+OCuOODpeOCouODiyIsImVuIjoiU2VqdWFuaSIsInRhZ3MiOlsiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6NSwiZGVmZW5zZSI6NywibWFnaWMiOjYsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjExM30seyJpZCI6IlNldHQiLCJuYW1lIjoi44K744OIIiwiZW4iOiJTZXR0IiwidGFncyI6WyJGaWdodGVyIiwiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6NSwibWFnaWMiOjEsImRpZmZpY3VsdHkiOjJ9LCJrZXkiOjg3NX0seyJpZCI6IlNlbm5hIiwibmFtZSI6IuOCu+ODiiIsImVuIjoiU2VubmEiLCJ0YWdzIjpbIlN1cHBvcnQiLCJNYXJrc21hbiJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6MiwibWFnaWMiOjYsImRpZmZpY3VsdHkiOjd9LCJrZXkiOjIzNX0seyJpZCI6IlNlcmFwaGluZSIsIm5hbWUiOiLjgrvjg6njg5XjgqPjg7zjg7MiLCJlbiI6IlNlcmFwaGluZSIsInRhZ3MiOlsiU3VwcG9ydCIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjAsImRlZmVuc2UiOjAsIm1hZ2ljIjowLCJkaWZmaWN1bHR5IjowfSwia2V5IjoxNDd9LHsiaWQiOiJaZWQiLCJuYW1lIjoi44K844OJIiwiZW4iOiJaZWQiLCJ0YWdzIjpbIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjoyLCJtYWdpYyI6MSwiZGlmZmljdWx0eSI6N30sImtleSI6MjM4fSx7ImlkIjoiWGVyYXRoIiwibmFtZSI6IuOCvOODqeOCuSIsImVuIjoiWGVyYXRoIiwidGFncyI6WyJNYWdlIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6MSwiZGVmZW5zZSI6MywibWFnaWMiOjEwLCJkaWZmaWN1bHR5Ijo4fSwia2V5IjoxMDF9LHsiaWQiOiJaZXJpIiwibmFtZSI6IuOCvOODqiIsImVuIjoiWmVyaSIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjUsIm1hZ2ljIjozLCJkaWZmaWN1bHR5Ijo2fSwia2V5IjoyMjF9LHsiaWQiOiJTb25hIiwibmFtZSI6IuOCveODiiIsImVuIjoiU29uYSIsInRhZ3MiOlsiU3VwcG9ydCIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjUsImRlZmVuc2UiOjIsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo0fSwia2V5IjozN30seyJpZCI6IlNvcmFrYSIsIm5hbWUiOiLjgr3jg6njgqsiLCJlbiI6IlNvcmFrYSIsInRhZ3MiOlsiU3VwcG9ydCIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjUsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5IjozfSwia2V5IjoxNn0seyJpZCI6IlpvZSIsIm5hbWUiOiLjgr7jg7zjgqQiLCJlbiI6IlpvZSIsInRhZ3MiOlsiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MSwiZGVmZW5zZSI6NywibWFnaWMiOjgsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjE0Mn0seyJpZCI6IlRhaG1LZW5jaCIsIm5hbWUiOiLjgr/jg6Djg7vjgrHjg7Pjg4EiLCJlbiI6IlRhaG0gS2VuY2giLCJ0YWdzIjpbIlRhbmsiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjozLCJkZWZlbnNlIjo5LCJtYWdpYyI6NiwiZGlmZmljdWx0eSI6NX0sImtleSI6MjIzfSx7ImlkIjoiVGFyaWMiLCJuYW1lIjoi44K/44Oq44OD44KvIiwiZW4iOiJUYXJpYyIsInRhZ3MiOlsiU3VwcG9ydCIsIlRhbmsiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjgsIm1hZ2ljIjo1LCJkaWZmaWN1bHR5IjozfSwia2V5Ijo0NH0seyJpZCI6IlRhbGl5YWgiLCJuYW1lIjoi44K/44Oq44OkIiwiZW4iOiJUYWxpeWFoIiwidGFncyI6WyJNYWdlIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6MSwiZGVmZW5zZSI6NywibWFnaWMiOjgsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjE2M30seyJpZCI6IlRhbG9uIiwibmFtZSI6IuOCv+ODreODsyIsImVuIjoiVGFsb24iLCJ0YWdzIjpbIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjozLCJtYWdpYyI6MSwiZGlmZmljdWx0eSI6N30sImtleSI6OTF9LHsiaWQiOiJEaWFuYSIsIm5hbWUiOiLjg4DjgqTjgqLjg4oiLCJlbiI6IkRpYW5hIiwidGFncyI6WyJGaWdodGVyIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjcsImRlZmVuc2UiOjYsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoxMzF9LHsiaWQiOiJEYXJpdXMiLCJuYW1lIjoi44OA44Oq44Km44K5IiwiZW4iOiJEYXJpdXMiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjo1LCJtYWdpYyI6MSwiZGlmZmljdWx0eSI6Mn0sImtleSI6MTIyfSx7ImlkIjoiQ2hvZ2F0aCIsIm5hbWUiOiLjg4Hjg6fvvJ3jgqzjgrkiLCJlbiI6IkNobydHYXRoIiwidGFncyI6WyJUYW5rIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MywiZGVmZW5zZSI6NywibWFnaWMiOjcsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjMxfSx7ImlkIjoiVHdpc3RlZEZhdGUiLCJuYW1lIjoi44OE44Kk44K544OG44OD44OJ44O744OV44Kn44Kk44OIIiwiZW4iOiJUd2lzdGVkIEZhdGUiLCJ0YWdzIjpbIk1hZ2UiLCJNYXJrc21hbiJdLCJpbmZvIjp7ImF0dGFjayI6NiwiZGVmZW5zZSI6MiwibWFnaWMiOjYsImRpZmZpY3VsdHkiOjl9LCJrZXkiOjR9LHsiaWQiOiJUZWVtbyIsIm5hbWUiOiLjg4bjgqPjg7zjg6IiLCJlbiI6IlRlZW1vIiwidGFncyI6WyJNYXJrc21hbiIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjUsImRlZmVuc2UiOjMsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo2fSwia2V5IjoxN30seyJpZCI6IlR3aXRjaCIsIm5hbWUiOiLjg4jjgqXjgqTjg4Pjg4EiLCJlbiI6IlR3aXRjaCIsInRhZ3MiOlsiTWFya3NtYW4iLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6OSwiZGVmZW5zZSI6MiwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjI5fSx7ImlkIjoiVHJ1bmRsZSIsIm5hbWUiOiLjg4jjg6njg7Pjg4njg6siLCJlbiI6IlRydW5kbGUiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo3LCJkZWZlbnNlIjo2LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6NX0sImtleSI6NDh9LHsiaWQiOiJUcmlzdGFuYSIsIm5hbWUiOiLjg4jjg6rjgrnjgr/jg7zjg4oiLCJlbiI6IlRyaXN0YW5hIiwidGFncyI6WyJNYXJrc21hbiIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjozLCJtYWdpYyI6NSwiZGlmZmljdWx0eSI6NH0sImtleSI6MTh9LHsiaWQiOiJUcnluZGFtZXJlIiwibmFtZSI6IuODiOODquODs+ODgOODoeOCoiIsImVuIjoiVHJ5bmRhbWVyZSIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjoxMCwiZGVmZW5zZSI6NSwibWFnaWMiOjIsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjIzfSx7ImlkIjoiRHJNdW5kbyIsIm5hbWUiOiLjg4njgq/jgr/jg7zjg7vjg6Djg7Pjg4kiLCJlbiI6IkRyLiBNdW5kbyIsInRhZ3MiOlsiVGFuayIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjUsImRlZmVuc2UiOjcsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5Ijo1fSwia2V5IjozNn0seyJpZCI6IkRyYXZlbiIsIm5hbWUiOiLjg4njg6zjgqTjg7Tjg7MiLCJlbiI6IkRyYXZlbiIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjksImRlZmVuc2UiOjMsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5Ijo4fSwia2V5IjoxMTl9LHsiaWQiOiJOYXN1cyIsIm5hbWUiOiLjg4rjgrXjgrkiLCJlbiI6Ik5hc3VzIiwidGFncyI6WyJGaWdodGVyIiwiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6NSwibWFnaWMiOjYsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjc1fSx7ImlkIjoiTmFhZmlyaSIsIm5hbWUiOiLjg4rjg5XjgqPjg7zjg6oiLCJlbiI6Ik5hYWZpcmkiLCJ0YWdzIjpbIkFzc2Fzc2luIiwiRmlnaHRlciJdLCJpbmZvIjp7ImF0dGFjayI6OSwiZGVmZW5zZSI6NSwibWFnaWMiOjAsImRpZmZpY3VsdHkiOjJ9LCJrZXkiOjk1MH0seyJpZCI6Ik5hbWkiLCJuYW1lIjoi44OK44OfIiwiZW4iOiJOYW1pIiwidGFncyI6WyJTdXBwb3J0IiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NCwiZGVmZW5zZSI6MywibWFnaWMiOjcsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjI2N30seyJpZCI6IkduYXIiLCJuYW1lIjoi44OK44O8IiwiZW4iOiJHbmFyIiwidGFncyI6WyJGaWdodGVyIiwiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6NiwiZGVmZW5zZSI6NSwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjh9LCJrZXkiOjE1MH0seyJpZCI6Ik5pZGFsZWUiLCJuYW1lIjoi44OL44OA44Oq44O8IiwiZW4iOiJOaWRhbGVlIiwidGFncyI6WyJBc3Nhc3NpbiIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjUsImRlZmVuc2UiOjQsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo3Nn0seyJpZCI6Ik5lZWtvIiwibmFtZSI6IuODi+ODvOOCsyIsImVuIjoiTmVla28iLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoxLCJkZWZlbnNlIjoxLCJtYWdpYyI6OSwiZGlmZmljdWx0eSI6NX0sImtleSI6NTE4fSx7ImlkIjoiTmlsYWgiLCJuYW1lIjoi44OL44O844OpIiwiZW4iOiJOaWxhaCIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo0LCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6MTB9LCJrZXkiOjg5NX0seyJpZCI6Ik51bnUiLCJuYW1lIjoi44OM44OM77yG44Km44Kj44Or44Oz44OXIiwiZW4iOiJOdW51ICYgV2lsbHVtcCIsInRhZ3MiOlsiVGFuayIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjYsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo0fSwia2V5IjoyMH0seyJpZCI6Ik5vY3R1cm5lIiwibmFtZSI6IuODjuOCr+OCv+ODvOODsyIsImVuIjoiTm9jdHVybmUiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6OSwiZGVmZW5zZSI6NSwibWFnaWMiOjIsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjU2fSx7ImlkIjoiTmF1dGlsdXMiLCJuYW1lIjoi44OO44O844OB44Op44K5IiwiZW4iOiJOYXV0aWx1cyIsInRhZ3MiOlsiVGFuayIsIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjYsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5Ijo2fSwia2V5IjoxMTF9LHsiaWQiOiJIZWltZXJkaW5nZXIiLCJuYW1lIjoi44OP44Kk44Oe44O844OH44Kj44Oz44Ks44O8IiwiZW4iOiJIZWltZXJkaW5nZXIiLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjo2LCJtYWdpYyI6OCwiZGlmZmljdWx0eSI6OH0sImtleSI6NzR9LHsiaWQiOiJCYXJkIiwibmFtZSI6IuODkOODvOODiSIsImVuIjoiQmFyZCIsInRhZ3MiOlsiU3VwcG9ydCIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjQsIm1hZ2ljIjo1LCJkaWZmaWN1bHR5Ijo5fSwia2V5Ijo0MzJ9LHsiaWQiOiJQeWtlIiwibmFtZSI6IuODkeOCpOOCryIsImVuIjoiUHlrZSIsInRhZ3MiOlsiU3VwcG9ydCIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjozLCJtYWdpYyI6MSwiZGlmZmljdWx0eSI6N30sImtleSI6NTU1fSx7ImlkIjoiUGFudGhlb24iLCJuYW1lIjoi44OR44Oz44OG44Kq44OzIiwiZW4iOiJQYW50aGVvbiIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo5LCJkZWZlbnNlIjo0LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6NH0sImtleSI6ODB9LHsiaWQiOiJWaWt0b3IiLCJuYW1lIjoi44OT44Kv44K/44O8IiwiZW4iOiJWaWt0b3IiLCJ0YWdzIjpbIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjQsIm1hZ2ljIjoxMCwiZGlmZmljdWx0eSI6OX0sImtleSI6MTEyfSx7ImlkIjoiRmlvcmEiLCJuYW1lIjoi44OV44Kj44Kq44OpIiwiZW4iOiJGaW9yYSIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjoxMCwiZGVmZW5zZSI6NCwibWFnaWMiOjIsImRpZmZpY3VsdHkiOjN9LCJrZXkiOjExNH0seyJpZCI6IkZpenoiLCJuYW1lIjoi44OV44Kj44K6IiwiZW4iOiJGaXp6IiwidGFncyI6WyJBc3Nhc3NpbiIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjYsImRlZmVuc2UiOjQsIm1hZ2ljIjo3LCJkaWZmaWN1bHR5Ijo2fSwia2V5IjoxMDV9LHsiaWQiOiJGaWRkbGVzdGlja3MiLCJuYW1lIjoi44OV44Kj44OJ44Or44K544OG44Kj44OD44Kv44K5IiwiZW4iOiJGaWRkbGVzdGlja3MiLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjozLCJtYWdpYyI6OSwiZGlmZmljdWx0eSI6OX0sImtleSI6OX0seyJpZCI6Ikh3ZWkiLCJuYW1lIjoi44OV44Kn44KkIiwiZW4iOiJId2VpIiwidGFncyI6WyJNYWdlIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6MSwibWFnaWMiOjgsImRpZmZpY3VsdHkiOjl9LCJrZXkiOjkxMH0seyJpZCI6IkJyaWFyIiwibmFtZSI6IuODluODqeOCpOOCouODvCIsImVuIjoiQnJpYXIiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6OSwiZGVmZW5zZSI6NSwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjN9LCJrZXkiOjIzM30seyJpZCI6IkJyYXVtIiwibmFtZSI6IuODluODqeOCpuODoCIsImVuIjoiQnJhdW0iLCJ0YWdzIjpbIlRhbmsiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjozLCJkZWZlbnNlIjo5LCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6M30sImtleSI6MjAxfSx7ImlkIjoiVmxhZGltaXIiLCJuYW1lIjoi44OW44Op44OD44OJ44Of44KiIiwiZW4iOiJWbGFkaW1pciIsInRhZ3MiOlsiTWFnZSIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjYsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo3fSwia2V5Ijo4fSx7ImlkIjoiQnJhbmQiLCJuYW1lIjoi44OW44Op44Oz44OJIiwiZW4iOiJCcmFuZCIsInRhZ3MiOlsiTWFnZSIsIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjIsIm1hZ2ljIjo5LCJkaWZmaWN1bHR5Ijo0fSwia2V5Ijo2M30seyJpZCI6IkJsaXR6Y3JhbmsiLCJuYW1lIjoi44OW44Oq44OD44OE44Kv44Op44Oz44KvIiwiZW4iOiJCbGl0emNyYW5rIiwidGFncyI6WyJUYW5rIiwiU3VwcG9ydCJdLCJpbmZvIjp7ImF0dGFjayI6NCwiZGVmZW5zZSI6OCwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjUzfSx7ImlkIjoiSGVjYXJpbSIsIm5hbWUiOiLjg5jjgqvjg6rjg6AiLCJlbiI6IkhlY2FyaW0iLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo2LCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6Nn0sImtleSI6MTIwfSx7ImlkIjoiVmVpZ2FyIiwibmFtZSI6IuODmeOCpOOCrOODvCIsImVuIjoiVmVpZ2FyIiwidGFncyI6WyJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjoyLCJtYWdpYyI6MTAsImRpZmZpY3VsdHkiOjd9LCJrZXkiOjQ1fSx7ImlkIjoiQmVsdmV0aCIsIm5hbWUiOiLjg5njg6vvvJ3jg7TjgqfjgrkiLCJlbiI6IkJlbCdWZXRoIiwidGFncyI6WyJGaWdodGVyIl0sImluZm8iOnsiYXR0YWNrIjo0LCJkZWZlbnNlIjoyLCJtYWdpYyI6NywiZGlmZmljdWx0eSI6MTB9LCJrZXkiOjIwMH0seyJpZCI6IlZvbGliZWFyIiwibmFtZSI6IuODnOODquODmeOCoiIsImVuIjoiVm9saWJlYXIiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo3LCJkZWZlbnNlIjo3LCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6M30sImtleSI6MTA2fSx7ImlkIjoiUG9wcHkiLCJuYW1lIjoi44Od44OD44OU44O8IiwiZW4iOiJQb3BweSIsInRhZ3MiOlsiVGFuayIsIkZpZ2h0ZXIiXSwiaW5mbyI6eyJhdHRhY2siOjYsImRlZmVuc2UiOjcsIm1hZ2ljIjoyLCJkaWZmaWN1bHR5Ijo2fSwia2V5Ijo3OH0seyJpZCI6Ik1hb2thaSIsIm5hbWUiOiLjg57jgqrjgqvjgqQiLCJlbiI6Ik1hb2thaSIsInRhZ3MiOlsiVGFuayIsIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjMsImRlZmVuc2UiOjgsIm1hZ2ljIjo2LCJkaWZmaWN1bHR5IjozfSwia2V5Ijo1N30seyJpZCI6Ik1hc3RlcllpIiwibmFtZSI6IuODnuOCueOCv+ODvOODu+OCpOODvCIsImVuIjoiTWFzdGVyIFlpIiwidGFncyI6WyJGaWdodGVyIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjEwLCJkZWZlbnNlIjo0LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6NH0sImtleSI6MTF9LHsiaWQiOiJNYWx6YWhhciIsIm5hbWUiOiLjg57jg6vjgrbjg4/jg7zjg6siLCJlbiI6Ik1hbHphaGFyIiwidGFncyI6WyJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjoyLCJtYWdpYyI6OSwiZGlmZmljdWx0eSI6Nn0sImtleSI6OTB9LHsiaWQiOiJNYWxwaGl0ZSIsIm5hbWUiOiLjg57jg6vjg5XjgqHjgqTjg4giLCJlbiI6Ik1hbHBoaXRlIiwidGFncyI6WyJUYW5rIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NSwiZGVmZW5zZSI6OSwibWFnaWMiOjcsImRpZmZpY3VsdHkiOjJ9LCJrZXkiOjU0fSx7ImlkIjoiTWlzc0ZvcnR1bmUiLCJuYW1lIjoi44Of44K544O744OV44Kp44O844OB44Ol44OzIiwiZW4iOiJNaXNzIEZvcnR1bmUiLCJ0YWdzIjpbIk1hcmtzbWFuIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6MiwibWFnaWMiOjUsImRpZmZpY3VsdHkiOjF9LCJrZXkiOjIxfSx7ImlkIjoiTWlsaW8iLCJuYW1lIjoi44Of44Oq44KqIiwiZW4iOiJNaWxpbyIsInRhZ3MiOlsiU3VwcG9ydCIsIk1hZ2UiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjQsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo1fSwia2V5Ijo5MDJ9LHsiaWQiOiJNZWwiLCJuYW1lIjoi44Oh44OrIiwiZW4iOiJNZWwiLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjo0LCJtYWdpYyI6OSwiZGlmZmljdWx0eSI6NX0sImtleSI6ODAwfSx7ImlkIjoiTW9yZ2FuYSIsIm5hbWUiOiLjg6Ljg6vjgqzjg4oiLCJlbiI6Ik1vcmdhbmEiLCJ0YWdzIjpbIlN1cHBvcnQiLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjoxLCJkZWZlbnNlIjo2LCJtYWdpYyI6OCwiZGlmZmljdWx0eSI6MX0sImtleSI6MjV9LHsiaWQiOiJNb3JkZWthaXNlciIsIm5hbWUiOiLjg6Ljg6vjg4fjgqvjgqTjgrbjg7wiLCJlbiI6Ik1vcmRla2Fpc2VyIiwidGFncyI6WyJGaWdodGVyIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NCwiZGVmZW5zZSI6NiwibWFnaWMiOjcsImRpZmZpY3VsdHkiOjR9LCJrZXkiOjgyfSx7ImlkIjoiWWFzdW8iLCJuYW1lIjoi44Ok44K544KqIiwiZW4iOiJZYXN1byIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo0LCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6MTB9LCJrZXkiOjE1N30seyJpZCI6Ill1bmFyYSIsIm5hbWUiOiLjg6bjg4rjg6kiLCJlbiI6Ill1bmFyYSIsInRhZ3MiOlsiTWFya3NtYW4iXSwiaW5mbyI6eyJhdHRhY2siOjksImRlZmVuc2UiOjIsIm1hZ2ljIjowLCJkaWZmaWN1bHR5Ijo0fSwia2V5Ijo4MDR9LHsiaWQiOiJZdXVtaSIsIm5hbWUiOiLjg6bjg7zjg58iLCJlbiI6Ill1dW1pIiwidGFncyI6WyJTdXBwb3J0IiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NSwiZGVmZW5zZSI6MSwibWFnaWMiOjgsImRpZmZpY3VsdHkiOjJ9LCJrZXkiOjM1MH0seyJpZCI6IllvbmUiLCJuYW1lIjoi44Oo44ONIiwiZW4iOiJZb25lIiwidGFncyI6WyJGaWdodGVyIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjQsIm1hZ2ljIjo0LCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo3Nzd9LHsiaWQiOiJZb3JpY2siLCJuYW1lIjoi44Oo44Oq44OD44KvIiwiZW4iOiJZb3JpY2siLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo2LCJkZWZlbnNlIjo2LCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6Nn0sImtleSI6ODN9LHsiaWQiOiJSeXplIiwibmFtZSI6IuODqeOCpOOCuiIsImVuIjoiUnl6ZSIsInRhZ3MiOlsiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MiwiZGVmZW5zZSI6MiwibWFnaWMiOjEwLCJkaWZmaWN1bHR5Ijo3fSwia2V5IjoxM30seyJpZCI6IlJha2FuIiwibmFtZSI6IuODqeOCq+ODsyIsImVuIjoiUmFrYW4iLCJ0YWdzIjpbIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjIsImRlZmVuc2UiOjQsIm1hZ2ljIjo4LCJkaWZmaWN1bHR5Ijo1fSwia2V5Ijo0OTd9LHsiaWQiOiJMdXgiLCJuYW1lIjoi44Op44OD44Kv44K5IiwiZW4iOiJMdXgiLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjo0LCJtYWdpYyI6OSwiZGlmZmljdWx0eSI6NX0sImtleSI6OTl9LHsiaWQiOiJSYW1tdXMiLCJuYW1lIjoi44Op44Og44K5IiwiZW4iOiJSYW1tdXMiLCJ0YWdzIjpbIlRhbmsiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjEwLCJtYWdpYyI6NSwiZGlmZmljdWx0eSI6NX0sImtleSI6MzN9LHsiaWQiOiJSdW1ibGUiLCJuYW1lIjoi44Op44Oz44OW44OrIiwiZW4iOiJSdW1ibGUiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjozLCJkZWZlbnNlIjo2LCJtYWdpYyI6OCwiZGlmZmljdWx0eSI6MTB9LCJrZXkiOjY4fSx7ImlkIjoiTGlzc2FuZHJhIiwibmFtZSI6IuODquOCteODs+ODieODqSIsImVuIjoiTGlzc2FuZHJhIiwidGFncyI6WyJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjo1LCJtYWdpYyI6OCwiZGlmZmljdWx0eSI6Nn0sImtleSI6MTI3fSx7ImlkIjoiTGlsbGlhIiwibmFtZSI6IuODquODquOCoiIsImVuIjoiTGlsbGlhIiwidGFncyI6WyJGaWdodGVyIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MCwiZGVmZW5zZSI6MiwibWFnaWMiOjEwLCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo4NzZ9LHsiaWQiOiJSaXZlbiIsIm5hbWUiOiLjg6rjg7Tjgqfjg7MiLCJlbiI6IlJpdmVuIiwidGFncyI6WyJGaWdodGVyIiwiQXNzYXNzaW4iXSwiaW5mbyI6eyJhdHRhY2siOjgsImRlZmVuc2UiOjUsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo5Mn0seyJpZCI6IkxlZVNpbiIsIm5hbWUiOiLjg6rjg7zjg7vjgrfjg7MiLCJlbiI6IkxlZSBTaW4iLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6OCwiZGVmZW5zZSI6NSwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjZ9LCJrZXkiOjY0fSx7ImlkIjoiTHVjaWFuIiwibmFtZSI6IuODq+OCt+OCouODsyIsImVuIjoiTHVjaWFuIiwidGFncyI6WyJNYXJrc21hbiIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo1LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6Nn0sImtleSI6MjM2fSx7ImlkIjoiTGVibGFuYyIsIm5hbWUiOiLjg6vjg5bjg6njg7MiLCJlbiI6IkxlQmxhbmMiLCJ0YWdzIjpbIkFzc2Fzc2luIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MSwiZGVmZW5zZSI6NCwibWFnaWMiOjEwLCJkaWZmaWN1bHR5Ijo5fSwia2V5Ijo3fSx7ImlkIjoiTHVsdSIsIm5hbWUiOiLjg6vjg6siLCJlbiI6Ikx1bHUiLCJ0YWdzIjpbIlN1cHBvcnQiLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjo0LCJkZWZlbnNlIjo1LCJtYWdpYyI6NywiZGlmZmljdWx0eSI6NX0sImtleSI6MTE3fSx7ImlkIjoiTGVvbmEiLCJuYW1lIjoi44Os44Kq44OKIiwiZW4iOiJMZW9uYSIsInRhZ3MiOlsiVGFuayIsIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjQsImRlZmVuc2UiOjgsIm1hZ2ljIjozLCJkaWZmaWN1bHR5Ijo0fSwia2V5Ijo4OX0seyJpZCI6IlJla1NhaSIsIm5hbWUiOiLjg6zjgq/vvJ3jgrXjgqQiLCJlbiI6IlJlaydTYWkiLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo1LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6M30sImtleSI6NDIxfSx7ImlkIjoiUmVuYXRhIiwibmFtZSI6IuODrOODiuODvOOCv+ODu+OCsOODqeOCueOCryIsImVuIjoiUmVuYXRhIEdsYXNjIiwidGFncyI6WyJTdXBwb3J0IiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MiwiZGVmZW5zZSI6NiwibWFnaWMiOjksImRpZmZpY3VsdHkiOjh9LCJrZXkiOjg4OH0seyJpZCI6IlJlbmVrdG9uIiwibmFtZSI6IuODrOODjeOCr+ODiOODsyIsImVuIjoiUmVuZWt0b24iLCJ0YWdzIjpbIkZpZ2h0ZXIiLCJUYW5rIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo1LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6M30sImtleSI6NTh9LHsiaWQiOiJSZWxsIiwibmFtZSI6IuODrOODqyIsImVuIjoiUmVsbCIsInRhZ3MiOlsiVGFuayIsIlN1cHBvcnQiXSwiaW5mbyI6eyJhdHRhY2siOjAsImRlZmVuc2UiOjAsIm1hZ2ljIjowLCJkaWZmaWN1bHR5IjowfSwia2V5Ijo1MjZ9LHsiaWQiOiJSZW5nYXIiLCJuYW1lIjoi44Os44Oz44Ks44O8IiwiZW4iOiJSZW5nYXIiLCJ0YWdzIjpbIkFzc2Fzc2luIiwiRmlnaHRlciJdLCJpbmZvIjp7ImF0dGFjayI6NywiZGVmZW5zZSI6NCwibWFnaWMiOjIsImRpZmZpY3VsdHkiOjh9LCJrZXkiOjEwN30seyJpZCI6IkxvY2tlIiwibmFtZSI6IuODreODg+OCryIsImVuIjoiTG9ja2UiLCJ0YWdzIjpbIkFzc2Fzc2luIiwiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6NiwiZGVmZW5zZSI6NCwibWFnaWMiOjIsImRpZmZpY3VsdHkiOjV9LCJrZXkiOjgwNX0seyJpZCI6IldhcndpY2siLCJuYW1lIjoi44Ov44O844Km44Kj44OD44KvIiwiZW4iOiJXYXJ3aWNrIiwidGFncyI6WyJGaWdodGVyIiwiVGFuayJdLCJpbmZvIjp7ImF0dGFjayI6OSwiZGVmZW5zZSI6NSwibWFnaWMiOjMsImRpZmZpY3VsdHkiOjN9LCJrZXkiOjE5fSx7ImlkIjoiVmkiLCJuYW1lIjoi44O044Kh44KkIiwiZW4iOiJWaSIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo4LCJkZWZlbnNlIjo1LCJtYWdpYyI6MywiZGlmZmljdWx0eSI6NH0sImtleSI6MjU0fSx7ImlkIjoiVmFydXMiLCJuYW1lIjoi44O044Kh44Or44K5IiwiZW4iOiJWYXJ1cyIsInRhZ3MiOlsiTWFya3NtYW4iLCJNYWdlIl0sImluZm8iOnsiYXR0YWNrIjo3LCJkZWZlbnNlIjozLCJtYWdpYyI6NCwiZGlmZmljdWx0eSI6Mn0sImtleSI6MTEwfSx7ImlkIjoiVmllZ28iLCJuYW1lIjoi44O044Kj44Ko44K0IiwiZW4iOiJWaWVnbyIsInRhZ3MiOlsiRmlnaHRlciIsIkFzc2Fzc2luIl0sImluZm8iOnsiYXR0YWNrIjo2LCJkZWZlbnNlIjo0LCJtYWdpYyI6MiwiZGlmZmljdWx0eSI6NX0sImtleSI6MjM0fSx7ImlkIjoiVmF5bmUiLCJuYW1lIjoi44O044Kn44Kk44OzIiwiZW4iOiJWYXluZSIsInRhZ3MiOlsiTWFya3NtYW4iLCJBc3Nhc3NpbiJdLCJpbmZvIjp7ImF0dGFjayI6MTAsImRlZmVuc2UiOjEsIm1hZ2ljIjoxLCJkaWZmaWN1bHR5Ijo4fSwia2V5Ijo2N30seyJpZCI6IlZleCIsIm5hbWUiOiLjg7Tjgqfjg4Pjgq/jgrkiLCJlbiI6IlZleCIsInRhZ3MiOlsiTWFnZSJdLCJpbmZvIjp7ImF0dGFjayI6MCwiZGVmZW5zZSI6MCwibWFnaWMiOjAsImRpZmZpY3VsdHkiOjB9LCJrZXkiOjcxMX0seyJpZCI6IlZlbGtveiIsIm5hbWUiOiLjg7Tjgqfjg6vvvJ3jgrPjgroiLCJlbiI6IlZlbCdLb3oiLCJ0YWdzIjpbIk1hZ2UiLCJTdXBwb3J0Il0sImluZm8iOnsiYXR0YWNrIjoyLCJkZWZlbnNlIjoyLCJtYWdpYyI6MTAsImRpZmZpY3VsdHkiOjh9LCJrZXkiOjE2MX1dOwo="></script>
@@ -309,7 +300,7 @@ function lolaSlug(c){if(c.id==='MonkeyKing')return 'wukong';return c.id.toLowerC
 function lolaPatch(){var mv=(stats.meta&&stats.meta.version)?String(stats.meta.version):String(state.ver||'16.23.1');var parts=mv.split('.');return parts[0]+'.'+parts[1]}
 function lolaUrl(ep,extra){return 'https://a1.lolalytics.com/mega/?ep='+ep+'&v=1&patch='+lolaPatch()+'&tier=emerald_plus&queue=ranked&region=all'+(extra||'')}
 function lolaEntry(c,role){if(!c||c.key==null)return null;var m=lola.byRole[role];return m?m[c.key]:null}
-var state={step:0,actions:[],mySide:'blue',myRole:'MID',filter:'ALL',champs:[],ver:(typeof BAKED_VER!=='undefined'?BAKED_VER:'16.23.1'),slotRoles:{blue:['TOP','JG','MID','ADC','SUP'],red:['TOP','JG','MID','ADC','SUP']},mode:'draft',blindPhase:'ban',blindSel:null};
+var state={step:0,actions:[],mySide:'blue',myRole:'MID',filter:'ALL',champs:[],ver:(typeof BAKED_VER!=='undefined'?BAKED_VER:'16.23.1'),slotRoles:{blue:['','','','',''],red:['','','','','']},mode:'draft',blindPhase:'ban',blindSel:null};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function pct(x,digits){if(x==null||isNaN(x))return '—';return (x*100).toFixed(digits==null?1:digits)+'%'}
@@ -376,7 +367,24 @@ function recAvailable(c){
   return true;
 }
 function picksOf(side){var r=[];state.actions.forEach(function(a){if(a.type==='pick'&&a.side===side)r.push(a)});return r}
-function enemyInRole(role){var foe=state.mySide==='blue'?'red':'blue';var p=picksOf(foe);for(var i=0;i<p.length;i++){if(state.slotRoles[foe][p[i].slot]===role)return state.champs.find(function(c){return c.id===p[i].champId})}return null}
+function guessedRole(c){
+  if(!c)return '';
+  var e=opggEntry(c);
+  if(e&&e.positions&&e.positions.length){
+    var best=e.positions.slice().sort(function(a,b){return ((b.stats&&b.stats.play)||0)-((a.stats&&a.stats.play)||0)})[0];
+    if(best&&OPGG_POS_NAME[best.name])return OPGG_POS_NAME[best.name];
+  }
+  if(c.key!=null){for(var i=0;i<ROLES.length;i++){var en=lolaEntry(c,ROLES[i]);if(en&&en.defaultLane)return LOLA_ROLE_BY_LANE[en.defaultLane]||''}}
+  var m=META[c.id];if(m&&m.roles&&m.roles.length)return m.roles[0];
+  return guessRoles(c)[0]||'';
+}
+function effectiveRole(side,slot,champId){
+  var r=state.slotRoles[side][slot];
+  if(r)return r;
+  var c=state.champs.find(function(x){return x.id===champId});
+  return guessedRole(c);
+}
+function enemyInRole(role){var foe=state.mySide==='blue'?'red':'blue';var p=picksOf(foe);for(var i=0;i<p.length;i++){if(effectiveRole(foe,p[i].slot,p[i].champId)===role)return state.champs.find(function(c){return c.id===p[i].champId})}return null}
 function teamNeeds(side){var ps=picksOf(side).map(function(a){return state.champs.find(function(c){return c.id===a.champId})}).filter(Boolean);var cc=0,tank=0,ad=0,ap=0,wave=0,eng=0;ps.forEach(function(c){var m=metaOf(c);cc+=m.cc;tank+=m.tank;ad+=m.d[0];ap+=m.d[1];wave+=m.wave;eng+=m.eng});return{cc:cc,tank:tank,ad:ad,ap:ap,wave:wave,eng:eng,count:ps.length}}
 // Counter win rate from OP.GG list data: counters[].win / counters[].play for this champion (in role) vs the foe.
 function counterFromList(c,role,foe){
@@ -408,11 +416,16 @@ function ensureSynergy(champ,role){
   if(!champ)return;
   var k=champ.id+'/'+role;
   if(synergyCache[k])return;
-  synergyCache[k]={status:'loading',team:null};
-  fetchTextTimeout(lolaUrl('build-team','&c='+lolaSlug(champ)+'&lane='+LOLA_LANE[role]),20000).then(function(text){
-    var j=JSON.parse(text);
-    synergyCache[k]={status:(j&&j.team)?'ok':'error',team:(j&&j.team)||null};render();
-  }).catch(function(){synergyCache[k]={status:'error',team:null}});
+  synergyCache[k]={status:'loading',team:null,teamJp:null};
+  var base='https://a1.lolalytics.com/mega/?ep=build-team&v=1&patch='+lolaPatch()+'&tier=emerald_plus&queue=ranked&c='+lolaSlug(champ)+'&lane='+LOLA_LANE[role];
+  Promise.all([
+    fetchTextTimeout(base+'&region=all',20000).then(function(t){return JSON.parse(t)}).catch(function(){return null}),
+    fetchTextTimeout(base+'&region=jp',20000).then(function(t){return JSON.parse(t)}).catch(function(){return null})
+  ]).then(function(res){
+    var j=res[0],jj=res[1];
+    synergyCache[k]={status:(j&&j.team)?'ok':'error',team:(j&&j.team)||null,teamJp:(jj&&jj.team)||null};
+    render();
+  });
 }
 function synergyRow(fromChamp,fromRole,toRole,toChamp){
   var e=synergyCache[fromChamp.id+'/'+fromRole];
@@ -459,7 +472,7 @@ function scoreChamp(c){
  for(var ai=0;ai<allyPicks.length;ai++){
    var ac=state.champs.find(function(x){return x.id===allyPicks[ai].champId});
    if(!ac)continue;
-   var arole=state.slotRoles[state.mySide][allyPicks[ai].slot];
+   var arole=effectiveRole(state.mySide,allyPicks[ai].slot,allyPicks[ai].champId);
    var sr=synergyRow(ac,arole,state.myRole,c);
    if(sr&&sr.n>=1000&&sr.d2>=1){score+=Math.min(3,sr.d2);reasons.push({t:ac.name+'と好相性（Lolalytics実測）',x:'味方の'+ac.name+'と組んだ試合の勝率は '+sr.wr.toFixed(1)+'%（'+fmtNum(sr.n)+'試合、シナジー +'+sr.d2.toFixed(1)+'）。相性の良い組み合わせです。',cls:'blue'});break}
  }
@@ -615,8 +628,11 @@ function render(){
    $('actionHint').textContent=!cur?'ドラフトは完了しました。「1手戻す」で修正できます。':(cur.t==='ban'?(cur.s==='blue'?'ブルー':'レッド')+'サイドの BAN：使われたくない／相手に取られたくないチャンピオンをクリック':(cur.s==='blue'?'ブルー':'レッド')+'サイドの PICK：そのチームが使うチャンピオンをクリック');
  }
  // bans & picks
+ $('allyTitle').textContent='味方チーム（'+(state.mySide==='blue'?'ブルー':'レッド')+'）';
+ $('enemyTitle').textContent='相手チーム（'+(state.mySide==='blue'?'レッド':'ブルー')+'）';
  ['blue','red'].forEach(function(side){
    var blind=state.mode==='blind';
+   var prefix=(side===state.mySide)?'ally':'enemy';
    var bh='';
    for(var i=0;i<5;i++){
      var b=blind?state.actions.find(function(a){return a.type==='ban'&&a.side===side&&a.slot===i}):state.actions.filter(function(a){return a.type==='ban'&&a.side===side})[i];
@@ -627,18 +643,19 @@ function render(){
      if(b){var bc=state.champs.find(function(c){return c.id===b.champId});bh+='<div class="'+cls+'" data-bside="'+side+'" data-bslot="'+i+'">'+champImg(b.champId,bc?bc.name:b.champId,'')+'<span>BAN</span></div>'}
      else bh+='<div class="'+cls+' empty'+(isActive?' active':'')+'" data-bside="'+side+'" data-bslot="'+i+'">BAN</div>';
    }
-   $(side+'Bans').innerHTML=bh;
-   var ph='';for(var s=0;s<5;s++){var act=state.actions.find(function(a){return a.type==='pick'&&a.side===side&&a.slot===s});var isA=!blind&&cur&&cur.t==='pick'&&cur.s===side&&cur.slot===s;var isSelP=blind&&state.blindSel&&state.blindSel.side===side&&state.blindSel.type==='pick'&&state.blindSel.slot===s;var opts=ROLES.map(function(r){return '<option value="'+r+'"'+(state.slotRoles[side][s]===r?' selected':'')+'>'+r+'</option>'}).join('');
+   $(prefix+'Bans').innerHTML=bh;
+   var ph='';for(var s=0;s<5;s++){var act=state.actions.find(function(a){return a.type==='pick'&&a.side===side&&a.slot===s});var isA=!blind&&cur&&cur.t==='pick'&&cur.s===side&&cur.slot===s;var isSelP=blind&&state.blindSel&&state.blindSel.side===side&&state.blindSel.type==='pick'&&state.blindSel.slot===s;var opts='<option value=""'+(state.slotRoles[side][s]===''?' selected':'')+'>—</option>'+ROLES.map(function(r){return '<option value="'+r+'"'+(state.slotRoles[side][s]===r?' selected':'')+'>'+r+'</option>'}).join('');
+     var roleLabel=state.slotRoles[side][s]||(act?(effectiveRole(side,s,act.champId)+'?'):'—');
      var slotCls='slot'+(blind?' clickable':'')+(isA?' active':'')+(isSelP?' sel':'');
-     if(act){var pc=state.champs.find(function(c){return c.id===act.champId});ph+='<div class="'+slotCls+'" data-pside="'+side+'" data-pslot="'+s+'">'+champImg(act.champId,pc?pc.name:act.champId,'')+'<div><div class="nm">'+(pc?esc(pc.name):esc(act.champId))+'</div><div class="rl">'+state.slotRoles[side][s]+'</div></div><select data-side="'+side+'" data-slot="'+s+'">'+opts+'</select></div>'}
-     else ph+='<div class="'+slotCls+'" data-pside="'+side+'" data-pslot="'+s+'"><div class="empty">'+(isA?'番':'—')+'</div><div><div class="nm" style="color:var(--muted)">未選択</div><div class="rl">'+state.slotRoles[side][s]+'</div></div><select data-side="'+side+'" data-slot="'+s+'">'+opts+'</select></div>'}
-   $(side+'Picks').innerHTML=ph;
+     if(act){var pc=state.champs.find(function(c){return c.id===act.champId});ph+='<div class="'+slotCls+'" data-pside="'+side+'" data-pslot="'+s+'">'+champImg(act.champId,pc?pc.name:act.champId,'')+'<div><div class="nm">'+(pc?esc(pc.name):esc(act.champId))+'</div><div class="rl">'+roleLabel+'</div></div><select data-side="'+side+'" data-slot="'+s+'">'+opts+'</select></div>'}
+     else ph+='<div class="'+slotCls+'" data-pside="'+side+'" data-pslot="'+s+'"><div class="empty">'+(isA?'番':'—')+'</div><div><div class="nm" style="color:var(--muted)">未選択</div><div class="rl">'+roleLabel+'</div></div><select data-side="'+side+'" data-slot="'+s+'">'+opts+'</select></div>'}
+   $(prefix+'Picks').innerHTML=ph;
  });
  if(state.mode==='blind'){
    document.querySelectorAll('[data-bside]').forEach(function(el){el.addEventListener('click',function(){state.blindPhase='ban';state.blindSel={side:el.dataset.bside,type:'ban',slot:+el.dataset.bslot};syncBlindSeg();render()})});
    document.querySelectorAll('[data-pside]').forEach(function(el){el.addEventListener('click',function(e){if(e.target.tagName==='SELECT')return;state.blindPhase='pick';state.blindSel={side:el.dataset.pside,type:'pick',slot:+el.dataset.pslot};syncBlindSeg();render()})});
  }
- document.querySelectorAll('#bluePicks select,#redPicks select').forEach(function(sel){sel.addEventListener('change',function(){state.slotRoles[sel.dataset.side][+sel.dataset.slot]=sel.value;render()})});
+ document.querySelectorAll('#allyPicks select,#enemyPicks select').forEach(function(sel){sel.addEventListener('change',function(){state.slotRoles[sel.dataset.side][+sel.dataset.slot]=sel.value;render()})});
  // grid
  var q=($('search').value||'').toLowerCase().trim();
  var grid=state.champs.filter(function(c){var m=metaOf(c);if(state.filter!=='ALL'&&m.roles.indexOf(state.filter)<0)return false;if(q){var hit=c.name.toLowerCase().indexOf(q)>=0||c.id.toLowerCase().indexOf(q)>=0||(c.en&&c.en.toLowerCase().indexOf(q)>=0);if(!hit){for(var k in ALIAS){if(k.toLowerCase()===q&&ALIAS[k]===c.id)hit=true}}if(!hit)return false}return true});
@@ -674,69 +691,67 @@ function renderAdvice(){
  var foePicks=picksOf(foeSide);
  var myPicks=picksOf(state.mySide);
  if(!foePicks.length&&!myPicks.length){box.style.display='none';box.innerHTML='';return}
- var html='<h3>次のピックへのアドバイス</h3>';
+ var html='<h3 style="font-size:13px;margin:0 0 6px">相手の次ピック予想 <span style="color:var(--muted);font-weight:400">Lolalytics実測（全リージョン／JP）</span></h3>';
  var any=false;
- // --- Enemy next-pick prediction ---
  if(foePicks.length){
-   var filledRoles={};foePicks.forEach(function(a){filledRoles[state.slotRoles[foeSide][a.slot]]=true});
+   var filledRoles={};foePicks.forEach(function(a){filledRoles[effectiveRole(foeSide,a.slot,a.champId)]=true});
    var openRoles=ROLES.filter(function(r){return !filledRoles[r]});
-   var preds=[];
+   var loading=false;
    openRoles.forEach(function(role){
      var agg={};
      foePicks.forEach(function(a){
        var fc=state.champs.find(function(x){return x.id===a.champId});
        if(!fc)return;
-       var frole=state.slotRoles[foeSide][a.slot];
+       var frole=effectiveRole(foeSide,a.slot,a.champId);
        var e=synergyCache[fc.id+'/'+frole];
-       if(!e||e.status!=='ok'||!e.team)return;
+       if(!e)return;
+       if(e.status==='loading')loading=true;
+       if(e.status!=='ok'||!e.team)return;
+       var jpMap={};
+       if(e.teamJp&&e.teamJp[LOLA_LANE[role]])e.teamJp[LOLA_LANE[role]].forEach(function(r){jpMap[r[0]]=r});
        var rows=e.team[LOLA_LANE[role]]||[];
        rows.forEach(function(row){
          var cid=row[0],wr=row[1],d2=row[3],pr=row[4],n=row[5];
-         if(n<1000||pr<2)return;
+         if(n<800)return;
          var cand=champByKey(cid);if(!cand)return;
-         if(bannedSet()[cand.id])return;
-         if(pickedBy(foeSide)[cand.id])return;
+         if(bannedSet()[cand.id]||pickedBy(foeSide)[cand.id])return;
          if(state.mode==='draft'&&pickedBy(state.mySide)[cand.id])return;
-         var key=role+'/'+cand.id;
-         var score=pr+Math.max(0,d2)*3;
-         if(!agg[key]||agg[key].score<score)agg[key]={role:role,cand:cand,from:fc,wr:wr,d2:d2,pr:pr,n:n,score:score};
+         var jp=jpMap[cid];
+         var jpPr=(jp&&jp[5]>=150)?jp[4]:null;
+         var key=cand.id;
+         if(!agg[key])agg[key]={cand:cand,prSum:0,d2Sum:0,wr:wr,n:n,from:fc,pr:pr,jpPr:jpPr,jpN:jp?jp[5]:0,d2:d2};
+         agg[key].prSum+=pr;
+         agg[key].d2Sum+=d2;
+         if(pr>agg[key].pr){agg[key].pr=pr;agg[key].wr=wr;agg[key].n=n;agg[key].from=fc;agg[key].d2=d2;agg[key].jpPr=jpPr}
        });
      });
-     Object.keys(agg).map(function(k){return agg[k]}).sort(function(a,b){return b.score-a.score}).slice(0,2).forEach(function(x){preds.push(x)});
-   });
-   preds.sort(function(a,b){return b.score-a.score});
-   preds=preds.slice(0,3);
-   if(preds.length){
+     var list=Object.keys(agg).map(function(k){return agg[k]});
+     if(!list.length)return;
+     var byProb=list.slice().sort(function(a,b){return (b.prSum+Math.max(0,b.jpPr||0))-(a.prSum+Math.max(0,a.jpPr||0))}).slice(0,3);
+     var inProb={};byProb.forEach(function(x){inProb[x.cand.id]=true});
+     var bySyn=list.filter(function(x){return !inProb[x.cand.id]&&x.d2>=1.2&&x.n>=3000}).sort(function(a,b){return b.d2-a.d2}).slice(0,2);
      any=true;
-     html+='<p><b>相手の次のピック予想</b>（Lolalyticsのシナジー実測：一緒にピックされる割合が高い順）</p>';
-     preds.forEach(function(x){
-       var note='';
-       if(x.role===state.myRole)note='あなたの対面になる可能性が高いので、下のおすすめで対策ピックを確認してください。';
-       else if(state.mode==='draft'&&SEQ[state.step]&&SEQ[state.step].t==='ban'&&SEQ[state.step].s===state.mySide)note='いまBANフェーズなので、嫌ならここでBAN候補です。';
-       else note='先に取られる前に、味方で取る／対策を用意する検討材料です。';
-       html+='<div class="pred">'+champImg(x.cand.id,x.cand.name,'')+'<div><p style="margin:0"><b>'+esc(x.cand.name)+'</b>（'+x.role+'）が来るかも — 相手の'+esc(x.from.name)+'と組む試合の <b>'+x.pr.toFixed(1)+'%</b> が'+esc(x.cand.name)+'で、その勝率は <b>'+x.wr.toFixed(1)+'%</b>（'+fmtNum(x.n)+'試合、シナジー '+(x.d2>=0?'+':'')+x.d2.toFixed(1)+'）。'+note+'</p></div></div>';
-     });
-   } else {
-     var loading=foePicks.some(function(a){var fc=state.champs.find(function(x){return x.id===a.champId});var e=fc&&synergyCache[fc.id+'/'+state.slotRoles[foeSide][a.slot]];return e&&e.status==='loading'});
-     if(loading){any=true;html+='<p>相手のシナジーデータ（Lolalytics）を取得中です…取得でき次第、次ピック予想を表示します。</p>'}
-   }
-   // --- Enemy composition tendency (qualitative) ---
+     html+='<div class="predrow"><b style="min-width:38px">'+role+'</b><span class="pr">来やすい：</span>'+byProb.map(function(x){
+       return '<span class="predchip">'+champImg(x.cand.id,x.cand.name,'')+'<b>'+esc(x.cand.name)+'</b><span class="pr">'+x.pr.toFixed(1)+'%'+(x.jpPr!=null?('（JP '+x.jpPr.toFixed(1)+'%）'):'')+'・勝率'+x.wr.toFixed(1)+'%</span></span>';
+     }).join('')+(bySyn.length?('<span class="pr">相性◎：</span>'+bySyn.map(function(x){
+       return '<span class="predchip">'+champImg(x.cand.id,x.cand.name,'')+'<b>'+esc(x.cand.name)+'</b><span class="pr">シナジー+'+x.d2.toFixed(1)+'・勝率'+x.wr.toFixed(1)+'%</span></span>';
+     }).join('')):'')+'</div>';
+   });
+   if(loading&&!any){any=true;html+='<p class="compactline">シナジーデータ取得中…</p>'}
    var needs=teamNeeds(foeSide);
    if(foePicks.length>=2){
-     any=true;
      var tend='';
-     if(needs.eng>=5)tend='相手はエンゲージ（突っ込み）寄りの構成です。追撃のエンゲージやオールインを重ねてくる可能性が高いので、味方はピール・ハードCC・ディスエンゲージのあるピックが安全です（定性的な読みです）。';
-     else if(needs.cc<=2&&foePicks.length>=3)tend='相手はハードCCが少なめです。機動力の高いキャリーや、捕まえにくいピックが通りやすい構成です（定性的な読みです）。';
-     else if(needs.tank===0&&foePicks.length>=3)tend='相手にタンクがいません。前線が薄いので、バーストやポークで削ってから入る構成が刺さります（定性的な読みです）。';
-     if(tend)html+='<p>'+tend+'</p>';
+     if(needs.eng>=5)tend='相手はエンゲージ寄り。追撃・オールイン重ねに注意、ピール／ハードCCが安全（定性）。';
+     else if(needs.cc<=2&&foePicks.length>=3)tend='相手はハードCC少なめ。機動力の高いキャリーが通りやすい（定性）。';
+     else if(needs.tank===0&&foePicks.length>=3)tend='相手にタンクなし。前線が薄いのでバースト／ポークが刺さる（定性）。';
+     if(tend){any=true;html+='<p class="compactline">'+tend+'</p>'}
    }
  }
- // --- My next pick one-liner ---
  if(myPicks.length<5&&(stats.status==='ok'||lola.status==='ok')){
    var top=state.champs.filter(function(c){return recAvailable(c)&&rolesOf(c).indexOf(state.myRole)>=0}).map(scoreChamp).filter(Boolean).sort(function(a,b){return b.score-a.score})[0];
    if(top&&top.reasons.length){
      any=true;
-     html+='<p><b>あなたの'+state.myRole+'ピック：</b>いまの盤面では <b>'+esc(top.champ.name)+'</b> が最有力です。'+esc(top.reasons[0].x)+'</p>';
+     html+='<p class="compactline"><b style="color:var(--text)">あなたの'+state.myRole+'：'+esc(top.champ.name)+'</b> が最有力。'+esc(top.reasons[0].x)+'</p>';
    }
  }
  if(!any){box.style.display='none';box.innerHTML='';return}
@@ -747,12 +762,12 @@ function renderAnalysis(used){
  ['blue','red'].forEach(function(side){
    picksOf(side).forEach(function(a){
      var c=state.champs.find(function(x){return x.id===a.champId});
-     if(c)ensureSynergy(c,state.slotRoles[side][a.slot]);
+     if(c)ensureSynergy(c,effectiveRole(side,a.slot,a.champId));
    });
  });
  var foeNow=enemyInRole(state.myRole);
  if(foeNow)ensureCounter(foeNow,state.myRole);
- var isMyPickTurn=state.mode==='draft'&&SEQ[state.step]&&SEQ[state.step].t==='pick'&&SEQ[state.step].s===state.mySide&&state.slotRoles[state.mySide][SEQ[state.step].slot]===state.myRole;
+ var isMyPickTurn=state.mode==='draft'&&SEQ[state.step]&&SEQ[state.step].t==='pick'&&SEQ[state.step].s===state.mySide&&(!state.slotRoles[state.mySide][SEQ[state.step].slot]||state.slotRoles[state.mySide][SEQ[state.step].slot]===state.myRole);
  $('myTurnAlert').innerHTML=isMyPickTurn?'<div class="okbox" style="font-weight:700">あなたのピックの番です。下のおすすめ Top 5 から選んでください。</div>':'';
  $('recFor').textContent='（'+state.myRole+' 向け）';
  renderAdvice();
@@ -775,7 +790,7 @@ function renderAnalysis(used){
  // comp diag (qualitative)
  function diag(side){var ps=picksOf(side).map(function(a){return state.champs.find(function(c){return c.id===a.champId})}).filter(Boolean);if(!ps.length)return{label:'未ピック',warns:[]};var poke=0,eng=0,split=0,prot=0;ps.forEach(function(c){var m=metaOf(c);poke+=m.poke;eng+=m.eng;split+=m.split;if(metaOf(c).roles.indexOf('ADC')>=0)prot+=2});var arr=[['ポーク構成',poke],['エンゲージ構成',eng],['スプリット構成',split],['プロテクト構成',prot]].sort(function(a,b){return b[1]-a[1]});var n=teamNeeds(side);var warns=[];if(ps.length>=2&&n.tank===0)warns.push('タンク不足：前線が薄く集団戦で崩れやすい');if(ps.length>=2&&n.cc<=3)warns.push('ハードCC不足：相手のキャリーを止める手段が少ない');if(ps.length>=3&&n.wave<=4)warns.push('ウェーブクリア不足：タワー防衛と押し返しが苦しい');return{label:arr[0][0]+' 寄り',warns:warns}}
  var da=diag(state.mySide),de=diag(state.mySide==='blue'?'red':'blue');
- $('compDiag').innerHTML='<p class="kv">味方の傾向：<b>'+da.label+'</b><br>敵の傾向：<b>'+de.label+'</b></p>'+da.warns.map(function(w){return '<div class="warnbox">注意： '+w+'</div>'}).join('')+(da.warns.length===0&&picksOf(state.mySide).length>=2?'<div class="okbox">大きな不足要素はありません。</div>':'');
+ $('compDiag').innerHTML='味方：<b style="color:var(--text)">'+da.label+'</b> ／ 敵：<b style="color:var(--text)">'+de.label+'</b>'+da.warns.map(function(w){return ' <span class="warnbox">注意：'+w+'</span>'}).join('');
  function meter(side,el,labelEl){var ps=picksOf(side);var ad=0,ap=0,tr=0;ps.forEach(function(a){var c=state.champs.find(function(x){return x.id===a.champId});if(c){var m=metaOf(c);ad+=m.d[0];ap+=m.d[1];tr+=m.d[2]}});var tot=ad+ap+tr||1;var pa=Math.round(ad/tot*100),pp=Math.round(ap/tot*100),pt=100-pa-pp;$(el).innerHTML='<i style="width:'+pa+'%;background:#f87171"></i><i style="width:'+pp+'%;background:#a78bfa"></i><i style="width:'+pt+'%;background:#fbbf24"></i>';$(labelEl).textContent=ps.length?('AD '+pa+'% / AP '+pp+'% / 確定 '+pt+'%'):''}
  meter(state.mySide,'allyMeter','allyDmgLabel');meter(state.mySide==='blue'?'red':'blue','enemyMeter','enemyDmgLabel');
 }
