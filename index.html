@@ -32,7 +32,7 @@
     no border+shadow pairs, decoration is removed before it is added.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#09090B;--line:#26262A;--line-soft:#1D1D20;--text:#FAFAFA;--muted:#A1A1AA;--gold:#C8AA6E;--gold2:#C8AA6E;--cyan:#7FB3C8;--blue:#6E9BD8;--red:#D97A72;--danger:#E08A84;--green:#8FBF9F;--amber:#D9A94A;--surface:#141416;--surface2:#1E1E21;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:15px}
@@ -200,7 +200,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 :root{--bg:#010A13;--line:#463714;--line-soft:#2A2110;--text:#F0E6D2;--muted:#A09B8C;--gold:#C8AA6E;--gold2:#CDBE91;--cyan:#0AC8B9;--blue:#0AC8B9;--red:#E84057;--danger:#E84057;--green:#0AC8B9;--amber:#C8AA6E;--surface:#091428;--surface2:#0A1428}
 body{background:radial-gradient(1200px 700px at 50% -10%,#0A323C 0%,#010A13 55%)}
 .topbar{background:rgba(1,10,19,.92);border-bottom:1px solid #785A28;box-shadow:0 1px 0 #463714}
-.brand h1{font-family:Cinzel,"Noto Sans JP",serif;letter-spacing:.08em;color:var(--gold2)}
+.brand h1{font-family:inherit;font-weight:700;letter-spacing:.08em;color:var(--gold2)}
 .brand-badge{background:#091428;border:1px solid #785A28;color:var(--gold);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 .seg{background:#010A13;border:1px solid #463714;border-radius:0;padding:2px}
 .seg button{border-radius:0;color:#A09B8C}
@@ -211,7 +211,7 @@ body{background:radial-gradient(1200px 700px at 50% -10%,#0A323C 0%,#010A13 55%)
 .btn{border:1px solid #785A28;border-radius:0;background:#091428;color:#CDBE91}
 .btn:hover{background:#0A1428;color:#F0E6D2;border-color:#C8AA6E}
 .teampanel,.poolpanel,.recwrap,.bottom>div:first-child{background:rgba(9,20,40,.55);border:1px solid #463714;padding:10px 12px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.teampanel h2{font-family:Cinzel,"Noto Sans JP",serif;letter-spacing:.06em;color:var(--gold2);border-bottom:1px solid #785A28}
+.teampanel h2{font-family:inherit;font-weight:700;letter-spacing:.06em;color:var(--gold2);border-bottom:1px solid #785A28}
 .turnbox{color:#F0E6D2}
 .progress{background:#091428;border:1px solid #463714;border-radius:0}
 .progress i{background:linear-gradient(90deg,#785A28,#C8AA6E)}
@@ -235,7 +235,7 @@ body{background:radial-gradient(1200px 700px at 50% -10%,#0A323C 0%,#010A13 55%)
 .ban.sel{outline:1px solid #C8AA6E}
 .bottom{grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-height:252px}
 .bottom .advice{max-height:210px;overflow:hidden}
-.recwrap h3{font-family:Cinzel,"Noto Sans JP",serif;letter-spacing:.05em;color:var(--gold2)}
+.recwrap h3{font-family:inherit;font-weight:700;letter-spacing:.05em;color:var(--gold2)}
 #recList{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .rec{border:1px solid #463714;border-top:2px solid #785A28;background:rgba(1,10,19,.75);padding:8px;overflow:hidden;max-height:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 .rec:hover{background:rgba(10,50,60,.45)}
@@ -296,6 +296,10 @@ body{height:100dvh}
 /* v4.6 */
 .arena{max-height:calc(100dvh - 378px)}
 .bottom{flex:0 0 214px;height:214px}
+
+/* v4.7 detail close + unified font */
+.detail-close{position:sticky;top:0;float:right;width:34px;height:34px;border:1px solid #785A28;background:#0A1428;color:#C8AA6E;font-size:18px;line-height:1;cursor:pointer;z-index:2}
+.detail-close:hover{background:#1E282D;color:#F0E6D2}
 </style>
 </head>
 <body>
@@ -904,7 +908,7 @@ function showDetail(id){
  var p=$('detailPanel');p.classList.add('open');
  var foe=enemyInRole(state.myRole);
  var r=(stats.status==='ok'||lola.status==='ok')?scoreChamp(c):null;
- var head='<h2>Detail — ビルド＆対面ガイド（OP.GG／Lolalytics実データ）</h2><div class="detail-head">'+champImg(id,c.name,'')+'<div><b style="font-size:16px">'+esc(c.name)+'</b><div class="sub">'+state.myRole+' ・ 対面：'+(foe?esc(foe.name):'未定')+'</div></div></div>';
+ var head='<button class="detail-close" id="detailClose" aria-label="閉じる" title="閉じる（Esc／画面クリックでも閉じます）">×</button><h2>ビルド＆対面ガイド（OP.GG／Lolalytics実データ）</h2><div class="detail-head">'+champImg(id,c.name,'')+'<div><b style="font-size:16px">'+esc(c.name)+'</b><div class="sub">'+state.myRole+' ・ 対面：'+(foe?esc(foe.name):'未定')+'</div></div></div>';
  if(!r){p.innerHTML=head+'<div class="errbox" style="margin-top:10px">統計を取得できていないため、詳細データは表示できません。</div>';p.scrollIntoView({behavior:'smooth',block:'nearest'});return}
  var summary='<p class="kv" style="margin-top:10px"><b>統計（'+state.myRole+'）：</b>'+(r.wrOp!=null?('OP.GG 勝率 '+pct(r.wrOp)+'（'+fmtNum(r.play)+'試合）'):'')+(r.wrOp!=null&&r.wrLo!=null?' ／ ':'')+(r.wrLo!=null?('Lolalytics 勝率 '+pct(r.wrLo)+'（'+fmtNum(r.playLo)+'試合）'):'')+' ・ ピック率 '+pct(r.pickRate)+' ・ バン率 '+pct(r.banRate)+' ・ KDA '+(r.kda!=null?r.kda.toFixed(2):'—')+(r.tier!=null?(' ・ ティア '+r.tier+(r.rank!=null?('（'+state.myRole+'内 '+r.rank+'位）'):'')):'')+'</p>'
    +(foe&&r.muLo?('<p class="kv"><b>対面 '+esc(foe.name)+'（Lolalytics実測）：</b>勝率 '+pct(r.muLo.wr)+'（'+fmtNum(r.muLo.play)+'試合）</p>'):'');
@@ -961,6 +965,15 @@ $('sideSeg').addEventListener('click',function(e){var b=e.target.closest('button
 $('roleSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.myRole=b.dataset.role;document.querySelectorAll('#roleSeg button').forEach(function(x){x.className=x.dataset.role===state.myRole?'on-gold':''});render()});
 $('roleFilters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.filter=b.dataset.f;document.querySelectorAll('#roleFilters button').forEach(function(x){x.classList.toggle('active',x===b)});render()});
 $('search').addEventListener('input',render);$('clearSearch').addEventListener('click',function(){$('search').value='';render()});
+function closeDetail(){$('detailPanel').classList.remove('open')}
+document.addEventListener('click',function(e){
+ var panel=$('detailPanel');if(!panel.classList.contains('open'))return;
+ if(e.target.closest('#detailClose')){closeDetail();return}
+ if(e.target.closest('#detailPanel'))return;
+ if(e.target.closest('.rec'))return;
+ closeDetail();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDetail()});
 $('modeSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.mode===state.mode)return;state.mode=b.dataset.mode;state.step=0;state.actions=[];state.blindPhase='ban';state.blindSel={side:state.mySide,type:'ban',slot:0};document.querySelectorAll('#modeSeg button').forEach(function(x){x.className=x.dataset.mode===state.mode?'on-gold':''});$('blindCtl').style.display=state.mode==='blind'?'inline-flex':'none';syncBlindSeg();$('detailPanel').classList.remove('open');render()});
 $('blindPhaseSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.blindPhase=b.dataset.phase;state.blindSel=nextBlindSel(state.mySide,state.blindPhase)||nextBlindSel(state.mySide==='blue'?'red':'blue',state.blindPhase);syncBlindSeg();render()});
 $('btnUndo').addEventListener('click',function(){if(state.mode==='blind'){state.actions.pop()}else if(state.step>0){state.step--;state.actions.pop()}render()});
